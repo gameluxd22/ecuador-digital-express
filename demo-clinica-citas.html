@@ -1,504 +1,401 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurelia Dental Studio — Odontología Estética & Agenda Digital</title>
+  <title>Aurelia Dental Studio — Demo Web Clínica y Agenda de Citas | EcuadorDigital Express</title>
+  <meta name="description" content="Demostración interactiva de página web profesional con agenda de citas por WhatsApp y código QR para clínicas, consultorios, odontólogos, spas y veterinarias en Ecuador." />
+  <link rel="canonical" href="https://gameluxd22.github.io/ecuador-digital-express/demo-clinica-citas.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta name="theme-color" content="#0F6B63" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_EC" />
+  <meta property="og:title" content="Aurelia Dental Studio — Demo Web Clínica + Agenda de Citas WhatsApp" />
+  <meta property="og:description" content="Prueba cómo tus pacientes consultan servicios, eligen fecha y horario referencial y solicitan su cita directo a WhatsApp. Demo de EcuadorDigital Express ($50 USD)." />
+  <meta property="og:url" content="https://gameluxd22.github.io/ecuador-digital-express/demo-clinica-citas.html" />
+  <meta property="og:image" content="https://gameluxd22.github.io/ecuador-digital-express/img/demo-clinica-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" as="image" type="image/webp" href="./img/demo-clinica-hero-sm.webp" media="(max-width: 640px)" />
+  <link rel="preload" as="image" type="image/webp" href="./img/demo-clinica-hero-lg.webp" media="(min-width: 641px)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f6f8f7;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --teal: #0d6e66;
-      --teal-dark: #09524c;
-      --teal-soft: #e6f4f1;
-      --teal-border: #99f6e4;
-      --border: #e2e8f0;
-      --wa: #16a34a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.025em; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; }
-
-    /* Top Demo Ribbon */
-    .demo-bar {
-      background: #0f172a; color: #cbd5e1; padding: 8px 20px; font-size: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
-    .demo-bar strong { color: #5eead4; }
-    .demo-cta {
-      background: #14b8a6; color: #042f2e; padding: 5px 13px; border-radius: 999px;
-      font-weight: 800; font-size: 11.5px;
-    }
-
-    /* Glass Navbar */
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 35;
-      background: rgba(255,255,255,0.9); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--ink); }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px; background: var(--teal);
-      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px;
-    }
-    .brand span { color: var(--teal); font-weight: 600; }
-    .nav-links { display: flex; gap: 26px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
-    .nav-links a:hover { color: var(--teal); }
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13.5px;
-      cursor: pointer; border: none; transition: all .15s ease;
-    }
-    .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 8px 22px rgba(13,110,102,0.22); }
-    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    .btn-light { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
-    .btn-light:hover { border-color: var(--teal); color: var(--teal); }
-
-    /* Hero */
-    .hero {
-      max-width: 1140px; margin: 0 auto; padding: 54px 20px 48px;
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 46px; align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #cceee7;
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 18px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
-    .hero h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.07; margin-bottom: 16px; color: var(--ink); }
-    .hero h1 span { color: var(--teal); }
-    .hero p { color: var(--muted); font-size: 16.5px; margin-bottom: 26px; max-width: 530px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .standards {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-      padding-top: 22px; border-top: 1px solid var(--border);
-    }
-    .standards strong { display: block; font-size: 14.5px; color: var(--ink); }
-    .standards span { font-size: 12.5px; color: var(--muted); }
-
-    .hero-visual { position: relative; }
-    .hero-photo {
-      width: 100%; border-radius: 26px; display: block;
-      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.14);
-      aspect-ratio: 4/3; object-fit: cover;
-    }
-    .float-card {
-      position: absolute; bottom: -18px; left: 22px;
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 16px;
-      padding: 13px 18px; box-shadow: 0 18px 36px rgba(15,23,42,0.12);
-      display: flex; align-items: center; gap: 12px;
-    }
-    .float-icon {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--teal-soft);
-      color: var(--teal); display: grid; place-items: center;
-    }
-    .float-card strong { display: block; font-size: 13.5px; }
-    .float-card small { font-size: 12px; color: var(--muted); }
-
-    /* Interactive Booking Workspace */
-    .section { max-width: 1140px; margin: 0 auto; padding: 52px 20px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .sec-head h2 { font-size: clamp(26px, 3.2vw, 34px); margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); font-size: 15px; }
-
-    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .ftab {
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .ftab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-
-    .booking-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
-    .service-card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 20px 22px; margin-bottom: 12px; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-      transition: all .15s ease;
-    }
-    .service-card:hover { border-color: #99f6e4; transform: translateY(-1px); }
-    .service-card.active {
-      border-color: var(--teal); background: #f0fdfa;
-      box-shadow: 0 12px 28px rgba(13,110,102,0.1);
-    }
-    .service-cat { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 4px; display: block; }
-    .service-card h3 { font-size: 17px; margin-bottom: 5px; }
-    .service-card p { font-size: 13.5px; color: var(--muted); }
-    .service-meta { display: flex; gap: 10px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
-    .dur-chip { background: #f1f5f9; color: var(--ink); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-    .service-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 800; color: var(--teal-dark); white-space: nowrap; }
-
-    /* Sticky Booking Panel */
-    .panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      padding: 26px; box-shadow: 0 18px 46px rgba(15,23,42,0.08); position: sticky; top: 82px;
-    }
-    .panel h3 { font-size: 20px; margin-bottom: 4px; }
-    .panel-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .selected-box {
-      background: var(--teal-soft); border: 1px solid var(--teal-border); border-radius: 14px;
-      padding: 12px 15px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .selected-box small { display: block; font-size: 11px; color: var(--teal); font-weight: 700; text-transform: uppercase; }
-    .selected-box strong { font-size: 14px; color: var(--ink); }
-    .lbl { display: block; font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.04em; }
-
-    .date-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 16px; }
-    .day-pill {
-      padding: 9px 4px; text-align: center; border-radius: 12px; border: 1px solid var(--border);
-      background: #fff; cursor: pointer; transition: all .15s;
-    }
-    .day-pill small { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .day-pill strong { font-size: 15px; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .day-pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-    .day-pill.active small { color: #ccfbf1; }
-
-    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .slot {
-      padding: 9px 6px; text-align: center; border-radius: 10px; border: 1px solid var(--border);
-      background: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .slot.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    input {
-      width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border);
-      background: #fff; color: var(--ink); font-size: 14px; margin-bottom: 12px; outline: none;
-    }
-    input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,110,102,0.12); }
-
-    .btn-wa {
-      width: 100%; background: var(--wa); color: #fff; border: none; border-radius: 13px;
-      padding: 14px; font-size: 14.5px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(22,163,74,0.28); transition: background .15s;
-    }
-    .btn-wa:hover { background: #15803d; }
-
-    /* Experience & Specialist Split Cards */
-    .split-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 26px;
-      padding: 32px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center;
-      margin-bottom: 24px;
-    }
-    .split-img { width: 100%; border-radius: 20px; object-fit: cover; aspect-ratio: 4/3; display: block; }
-    .check-list { list-style: none; margin-top: 16px; }
-    .check-list li { padding: 7px 0; font-size: 14.5px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-    .check-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
-
-    /* Info Strip */
-    .info-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px;
-    }
-    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
-    .info-box small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); }
-    .info-box h4 { font-size: 15.5px; margin: 6px 0 4px; }
-    .info-box p { font-size: 13.5px; color: var(--muted); }
-
-    footer {
-      background: #0f172a; color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 13px; margin-top: 24px;
-    }
-    footer a { color: #5eead4; font-weight: 700; }
-
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.74); backdrop-filter: blur(5px);
-      z-index: 60; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal {
-      background: #fff; border-radius: 22px; max-width: 400px; width: 100%; padding: 26px; text-align: center;
-    }
-
-    @media (max-width: 880px) {
-      .nav-links { display: none; }
-      .hero, .booking-grid, .split-card { grid-template-columns: 1fr; }
-      .float-card { position: static; margin-top: 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/demo-clinica.css" />
 </head>
 <body>
+  <a class="skip-link" href="#agendar">Ir a la agenda de citas</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- DISCREET COMMERCIAL DEMO BAR -->
   <div class="demo-bar">
-    <span><strong>MUESTRA REAL INTERACTIVA</strong> · Diseño clínico para consultorios, odontología, spas y veterinarias ($50 pago único, entrega 24h)</span>
-    <div style="display:flex;gap:12px;align-items:center;">
-      <a href="./index.html" style="text-decoration:underline;">Ver todas las ofertas</a>
-      <a class="demo-cta" href="https://wa.me/593999772205?text=Hola!%20Vi%20la%20muestra%20de%20cl%C3%ADnica%20y%20quiero%20una%20web%20as%C3%AD%20para%20mi%20consultorio%20(%2450)" target="_blank">Quiero una igual ($50)</a>
+    <div class="container demo-bar-inner">
+      <div class="demo-bar-note">
+        <span class="demo-pill">Demo Interactiva</span>
+        <span>Clínica ficticia de demostración · Adaptable a consultorios, spas y veterinarias</span>
+      </div>
+      <div class="demo-bar-links">
+        <a class="demo-back" href="./index.html">← EcuadorDigital Express</a>
+        <a class="demo-cta" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20prob%C3%A9%20la%20demo%20de%20cl%C3%ADnica%20y%20quiero%20una%20p%C3%A1gina%20personalizada%20para%20mi%20consultorio.%20Servicio%3A%20Web%20con%20Agenda%20de%20Citas%20(%2450%20USD).%20Tipo%20de%20negocio%3A%20Cl%C3%ADnica%20%2F%20Consultorio.%20Secci%C3%B3n%3A%20Demo%20Cl%C3%ADnica%20-%20Barra%20superior." target="_blank" rel="noopener noreferrer">
+          Quiero una para mi consultorio ($50)
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="nav-wrap">
-    <nav class="nav">
-      <a class="brand" href="#">
-        <div class="brand-icon">A</div>
-        Aurelia <span>Dental Studio</span>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Aurelia Dental Studio Inicio">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Aurelia <span class="brand-sub">Dental Studio</span></span>
       </a>
-      <div class="nav-links">
-        <a href="#agendar">Tratamientos & Agenda</a>
-        <a href="#tecnologia">Experiencia Clínica</a>
+
+      <nav class="nav-desktop" aria-label="Navegación clínica">
+        <a href="#agendar">Tratamientos y Agenda</a>
+        <a href="#instalaciones">Instalaciones</a>
         <a href="#especialista">Especialista</a>
-      </div>
-      <div class="nav-actions">
-        <button class="btn btn-light" onclick="openQR()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
-          QR Recepción
-        </button>
-        <a class="btn btn-teal" href="#agendar">Agendar Cita</a>
-      </div>
-    </nav>
-  </div>
+        <a href="#contacto">Horarios</a>
+      </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div>
-      <div class="eyebrow"><span class="dot"></span> Odontología Digital & Estética · Quito / Guayaquil</div>
-      <h1>Cuidado dental preciso con <span>calidez humana</span>.</h1>
-      <p>Consulta tarifas transparentes, selecciona el día y hora que prefieras y confirma tu cita en menos de 30 segundos directo por WhatsApp.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-teal" style="padding:13px 22px;" href="#agendar">Reservar mi Horario →</a>
-        <a class="btn btn-light" style="padding:13px 20px;" href="#especialista">Conocer a la Especialista</a>
-      </div>
-      <div class="standards">
-        <div><strong>Escaneo 3D</strong><span>Diagnóstico digital</span></div>
-        <div><strong>Precios Claros</strong><span>Sin sorpresas</span></div>
-        <div><strong>Cita en 1 Clic</strong><span>Confirmación WhatsApp</span></div>
+      <div class="header-actions">
+        <button type="button" class="btn btn--secondary btn--sm" data-open-qr aria-label="Abrir código QR de recepción">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
+          </svg>
+          <span>QR</span>
+        </button>
+        <a class="btn btn--primary btn--sm header-cta-desktop" href="#agendar">Solicitar cita</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <img class="hero-photo" src="./img/demo-clinica-hero.jpg" alt="Consultorio Aurelia Dental Studio" />
-      <div class="float-card">
-        <div class="float-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil">
+      <div class="mobile-drawer-links">
+        <a href="#agendar">Tratamientos y Agenda</a>
+        <a href="#instalaciones">Experiencia e Instalaciones</a>
+        <a href="#especialista">Perfil del Especialista</a>
+        <a href="#contacto">Ubicación y Horarios</a>
+      </div>
+      <a class="btn btn--primary btn--full" href="#agendar">Ir a solicitar cita</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <strong>Agenda Abierta Hoy</strong>
-          <small>Turnos disponibles desde las 09:30</small>
-        </div>
-      </div>
-    </div>
-  </section>
+          <span class="eyebrow">Odontología Preventiva y Estética · Clínica de Muestra</span>
+          <h1>Cuidado dental profesional con <span>agenda clara</span> desde tu celular.</h1>
+          <p class="hero-lead">
+            Consulta nuestros servicios de muestra, elige el día y horario que mejor se ajuste a tu rutina y envía tu solicitud de cita directo por WhatsApp.
+          </p>
 
-  <!-- INTERACTIVE BOOKING WORKSPACE -->
-  <section class="section" id="agendar">
-    <div class="sec-head">
-      <div>
-        <h2>Tratamientos & Agenda Express</h2>
-        <p>Toca un servicio para seleccionarlo y elige tu horario en el panel derecho.</p>
-      </div>
-      <div class="filter-tabs">
-        <button class="ftab active" onclick="filterSvc('todos', this)">Todos</button>
-        <button class="ftab" onclick="filterSvc('preventiva', this)">Preventiva</button>
-        <button class="ftab" onclick="filterSvc('estetica', this)">Estética</button>
-        <button class="ftab" onclick="filterSvc('ortodoncia', this)">Ortodoncia</button>
-      </div>
-    </div>
-
-    <div class="booking-grid">
-      <div id="services-list"></div>
-
-      <div class="panel">
-        <h3>Reserva tu Turno</h3>
-        <p class="panel-sub">Recibirás la confirmación y ubicación exacta directo en tu WhatsApp.</p>
-
-        <div class="selected-box">
-          <div>
-            <small>Servicio seleccionado</small>
-            <strong id="sel-name">Profilaxis Ultrasónica + Valoración 3D</strong>
+          <div class="hero-ctas">
+            <a class="btn btn--primary" href="#agendar">
+              Solicitar cita
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--secondary" href="#especialista">Conocer al especialista</a>
           </div>
-          <strong id="sel-price" style="color:var(--teal-dark);font-size:18px;">$25</strong>
+
+          <ul class="hero-pillars">
+            <li>
+              <strong>Tarifas visibles</strong>
+              <span>Valores referenciales claros</span>
+            </li>
+            <li>
+              <strong>Agenda sencilla</strong>
+              <span>Selección en menos de 1 minuto</span>
+            </li>
+            <li>
+              <strong>Trato directo</strong>
+              <span>Confirmación vía WhatsApp</span>
+            </li>
+          </ul>
         </div>
 
-        <span class="lbl">1. Selecciona el día</span>
-        <div class="date-strip" id="date-strip"></div>
-
-        <span class="lbl">2. Selecciona el horario</span>
-        <div class="slots">
-          <button type="button" class="slot active" onclick="pickSlot('09:30', this)">09:30</button>
-          <button type="button" class="slot" onclick="pickSlot('10:30', this)">10:30</button>
-          <button type="button" class="slot" onclick="pickSlot('12:00', this)">12:00</button>
-          <button type="button" class="slot" onclick="pickSlot('15:00', this)">15:00</button>
-          <button type="button" class="slot" onclick="pickSlot('16:30', this)">16:30</button>
-          <button type="button" class="slot" onclick="pickSlot('18:00', this)">18:00</button>
-        </div>
-
-        <span class="lbl">3. Tus datos</span>
-        <input type="text" id="p-name" placeholder="Nombre y apellido del paciente" />
-        <input type="text" id="p-note" placeholder="Motivo de consulta o nota (opcional)" />
-
-        <button class="btn-wa" onclick="bookWA()">Confirmar Cita por WhatsApp →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SMILE EXPERIENCE + SPECIALIST -->
-  <section class="section" id="tecnologia" style="padding-top:10px;">
-    <div class="split-card">
-      <div>
-        <div class="eyebrow">Experiencia del Paciente</div>
-        <h2 style="font-size:30px;margin-bottom:10px;">Resultados naturales, sin apuros y sin dolor.</h2>
-        <p style="color:var(--muted);font-size:15px;">Cada consulta está pensada para que te sientas escuchado desde el primer minuto, con tecnología digital moderna y un presupuesto claro antes de iniciar cualquier procedimiento.</p>
-        <ul class="check-list">
-          <li><span class="check-dot">✓</span> Escaneo intraoral digital sin moldes incómodos</li>
-          <li><span class="check-dot">✓</span> Protocolos de anestesia tópica para máxima comodidad</li>
-          <li><span class="check-dot">✓</span> Opciones de pago con DeUna, transferencia y tarjetas</li>
-        </ul>
-      </div>
-      <img class="split-img" src="./img/demo-clinica-sonrisa.jpg" alt="Sonrisa natural saludable" />
-    </div>
-
-    <div class="split-card" id="especialista">
-      <img class="split-img" src="./img/demo-clinica-doctora.jpg" alt="Dra. Camila Paredes" />
-      <div>
-        <div class="eyebrow">Directora Clínica</div>
-        <h2 style="font-size:30px;margin-bottom:10px;">Dra. Camila Paredes, Esp.</h2>
-        <p style="color:var(--muted);font-size:15px;">Especialista en Rehabilitación Oral y Estética Dental. Enfocada en odontología conservadora que preserva al máximo tu estructura dental natural.</p>
-        <ul class="check-list">
-          <li><span class="check-dot">✓</span> Título profesional y especialidad registrados en SENESCYT</li>
-          <li><span class="check-dot">✓</span> Seguimiento post-consulta personalizado vía WhatsApp</li>
-          <li><span class="check-dot">✓</span> Atención de Lunes a Sábado de 09:00 a 19:00</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="info-strip">
-      <div class="info-box">
-        <small>Ubicación</small>
-        <h4>Av. de los Shyris & Naciones Unidas</h4>
-        <p>Edificio Médico Plaza, Consultorio 402 · Parqueadero para pacientes.</p>
-      </div>
-      <div class="info-box">
-        <small>Horarios</small>
-        <h4>Lunes a Sábado</h4>
-        <p>09:00 a 19:00 (jornada continua) · Urgencias previa coordinación.</p>
-      </div>
-      <div class="info-box">
-        <small>Formas de Pago</small>
-        <h4>Facilidades Locales</h4>
-        <p>DeUna, transferencia Pichincha/Guayaquil/Produbanco y tarjetas.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    Aurelia Dental Studio — Muestra interactiva creada por <a href="./index.html">EcuadorDigital Express</a> · ¿Quieres una web así para tu clínica, spa, veterinaria o consultorio en 24h por $50? <a href="https://wa.me/593999772205" target="_blank">WhatsApp 099 977 2205</a>
-  </footer>
-
-  <!-- QR MODAL -->
-  <div class="modal-bg" id="qr-modal">
-    <div class="modal">
-      <h3 style="font-size:20px;margin-bottom:6px;">Código QR para Recepción</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Tus pacientes escanean este QR y agendan su próxima cita directo a tu WhatsApp.</p>
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://gameluxd22.github.io/ecuador-digital-express/demo-clinica-citas.html" width="200" height="200" alt="QR Clínica" style="margin-bottom:18px;" />
-      <button class="btn btn-teal" style="width:100%;" onclick="closeQR()">Cerrar</button>
-    </div>
-  </div>
-
-  <script>
-    const BUSINESS_WA = "593999772205";
-    const SERVICES = [
-      { id: 1, cat: "preventiva", catLabel: "Preventiva", name: "Profilaxis Ultrasónica + Valoración 3D", desc: "Limpieza profunda sin sensibilidad, pulido profesional y diagnóstico digital completo.", dur: "40 min", price: "$25" },
-      { id: 2, cat: "estetica", catLabel: "Estética Dental", name: "Blanqueamiento LED Clínico", desc: "Aclara varios tonos en una sola sesión con gel desensibilizante de grado médico.", dur: "50 min", price: "$65" },
-      { id: 3, cat: "estetica", catLabel: "Estética Dental", name: "Diseño de Sonrisa / Carillas", desc: "Simulación digital previa y plan personalizado de armonización dental.", dur: "45 min", price: "$20" },
-      { id: 4, cat: "ortodoncia", catLabel: "Ortodoncia", name: "Ortodoncia Invisible & Brackets", desc: "Evaluación de mordida, escaneo digital y proyección del tiempo de tratamiento.", dur: "35 min", price: "$15" },
-      { id: 5, cat: "preventiva", catLabel: "Restauración", name: "Curación Estética con Resina", desc: "Restauración invisible igualada al tono exacto de tu diente natural.", dur: "30 min", price: "$30" },
-    ];
-
-    let currentCat = "todos";
-    let selected = SERVICES[0];
-    let selectedDateLabel = "";
-    let selectedSlot = "09:30";
-
-    function buildDates() {
-      const days = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-      const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-      const list = [];
-      let d = new Date();
-      while (list.length < 5) {
-        if (d.getDay() !== 0) {
-          list.push({
-            day: days[d.getDay()],
-            num: d.getDate(),
-            full: `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`
-          });
-        }
-        d.setDate(d.getDate() + 1);
-      }
-      selectedDateLabel = list[0].full;
-      document.getElementById("date-strip").innerHTML = list.map((item, idx) => `
-        <button type="button" class="day-pill ${idx === 0 ? "active" : ""}" onclick="pickDate('${item.full}', this)">
-          <small>${item.day}</small>
-          <strong>${item.num}</strong>
-        </button>
-      `).join("");
-    }
-
-    function pickDate(label, el) {
-      selectedDateLabel = label;
-      document.querySelectorAll(".day-pill").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-    }
-
-    function filterSvc(cat, el) {
-      currentCat = cat;
-      document.querySelectorAll(".ftab").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      render();
-    }
-
-    function render() {
-      const filtered = currentCat === "todos" ? SERVICES : SERVICES.filter(s => s.cat === currentCat);
-      document.getElementById("services-list").innerHTML = filtered.map(s => `
-        <div class="service-card ${selected.id === s.id ? "active" : ""}" onclick="pick(${s.id})">
-          <div>
-            <span class="service-cat">${s.catLabel}</span>
-            <h3>${s.name}</h3>
-            <p>${s.desc}</p>
-            <div class="service-meta">
-              <span class="dur-chip">${s.dur}</span>
-              <span>Confirmación inmediata por WhatsApp</span>
+        <div class="hero-media-wrap">
+          <picture>
+            <source srcset="./img/demo-clinica-hero-sm.webp 540w, ./img/demo-clinica-hero-lg.webp 1040w" sizes="(max-width: 960px) 94vw, 520px" type="image/webp" />
+            <img class="hero-photo" src="./img/demo-clinica-hero.jpg" alt="Consultorio luminoso de demostración Aurelia Dental Studio" width="1040" height="585" fetchpriority="high" decoding="async" />
+          </picture>
+          <div class="hero-caption-card">
+            <div class="caption-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Horarios de muestra · Lun a Sáb</strong>
+              <small>Las solicitudes se confirman por WhatsApp según disponibilidad real.</small>
             </div>
           </div>
-          <div class="service-price">${s.price}</div>
         </div>
-      `).join("");
-      document.getElementById("sel-name").textContent = selected.name;
-      document.getElementById("sel-price").textContent = selected.price;
-    }
+      </div>
+    </section>
 
-    function pick(id) { selected = SERVICES.find(s => s.id === id); render(); }
-    function pickSlot(slot, el) {
-      selectedSlot = slot;
-      document.querySelectorAll(".slot").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-    }
-    function openQR() { document.getElementById("qr-modal").style.display = "flex"; }
-    function closeQR() { document.getElementById("qr-modal").style.display = "none"; }
+    <!-- SERVICES CATALOG + INTERACTIVE AGENDA -->
+    <section class="section section--white" id="agendar">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Catálogo y Agenda Digital</span>
+            <h2>Elige tu tratamiento y solicita horario</h2>
+            <p class="sec-sub">Servicios, precios y horarios mostrados únicamente con fines ilustrativos de demostración.</p>
+          </div>
 
-    function bookWA() {
-      const name = document.getElementById("p-name").value.trim() || "Paciente";
-      const note = document.getElementById("p-note").value.trim();
-      const msg = `Hola! Deseo reservar una cita en Aurelia Dental Studio:\n\nTratamiento: ${selected.name} (${selected.price})\nPaciente: ${name}\nFecha: ${selectedDateLabel}\nHora: ${selectedSlot}${note ? `\nNota: ${note}` : ""}`;
-      window.open(`https://wa.me/${BUSINESS_WA}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar tratamientos por categoría">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-cat="todos">Todos</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-cat="preventiva">Preventiva</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-cat="estetica">Estética</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-cat="ortodoncia">Ortodoncia</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-cat="restauracion">Restauración</button>
+          </div>
+        </div>
 
-    buildDates();
-    render();
-  </script>
+        <div class="booking-grid">
+          <div class="services-list" id="services-list" aria-live="polite"></div>
+
+          <aside class="agenda-panel" id="agenda-panel" aria-labelledby="agenda-title">
+            <div class="agenda-head">
+              <h3 id="agenda-title">Solicitar cita de muestra</h3>
+              <p>Selecciona fecha, horario referencial y revisa tu solicitud antes de enviarla por WhatsApp.</p>
+            </div>
+
+            <div class="selected-service-box">
+              <div>
+                <small>Tratamiento seleccionado</small>
+                <strong id="sel-name">Profilaxis Ultrasónica + Valoración Inicial</strong>
+              </div>
+              <span class="selected-service-price" id="sel-price">$25 (muestra)</span>
+            </div>
+
+            <!-- Calendar -->
+            <div class="step-label">
+              1. Elige una fecha <span>Domingos cerrado</span>
+            </div>
+            <div class="cal-box" role="region" aria-label="Calendario de fechas">
+              <div class="cal-header">
+                <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Mes anterior">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <span class="cal-month" id="cal-month">Mes</span>
+                <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Mes siguiente">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+              </div>
+              <div class="cal-days" id="cal-days"></div>
+              <p class="cal-legend">Fechas pasadas y domingos deshabilitados automáticamente.</p>
+            </div>
+
+            <!-- Sample Time Slots -->
+            <div class="step-label">
+              2. Horarios de muestra <span>Sujetos a confirmación</span>
+            </div>
+            <div class="slots-grid" id="slots-grid" role="group" aria-label="Horarios referenciales disponibles"></div>
+
+            <!-- Patient Basic Info -->
+            <form id="booking-form" novalidate>
+              <div class="step-label">3. Tus datos de contacto</div>
+              <div class="form-error" id="booking-error" role="alert"></div>
+
+              <div class="field">
+                <label for="p-name">Nombre y apellido *</label>
+                <input class="input" type="text" id="p-name" placeholder="Ej. Sofía Delgado" autocomplete="name" required />
+              </div>
+
+              <div class="field">
+                <label for="p-note">Observación general (opcional)</label>
+                <input class="input" type="text" id="p-note" placeholder="Ej. Primera visita o prefiero atención en la tarde" />
+                <span class="field-hint">Por tu privacidad, evita escribir diagnósticos o datos médicos sensibles en este campo.</span>
+              </div>
+
+              <div class="summary-box" id="booking-summary" aria-live="polite"></div>
+
+              <button type="submit" class="btn btn--wa btn--full" id="btn-review-booking">
+                Revisar y solicitar cita por WhatsApp →
+              </button>
+              <p class="honest-note">Demo sin conexión a servidor: la cita queda pendiente de confirmación manual por WhatsApp.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATIENT EXPERIENCE & SPECIALIST PROFILE -->
+    <section class="section" id="instalaciones">
+      <div class="container">
+        <div class="split-card">
+          <div>
+            <span class="eyebrow">Experiencia del Paciente</span>
+            <h2>Un entorno limpio, tranquilo y con información transparente.</h2>
+            <p>Esta sección muestra cómo presentar las instalaciones, el enfoque de atención y la claridad de tu consultorio para generar confianza desde la primera visita digital.</p>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Explicación clara de cada tratamiento y duración estimada antes de agendar.</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Atención organizada por horarios para evitar esperas innecesarias en sala.</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Comunicación directa con recepción mediante WhatsApp para dudas o reprogramaciones.</span>
+              </li>
+            </ul>
+          </div>
+          <picture>
+            <source srcset="./img/demo-clinica-sonrisa.webp" type="image/webp" />
+            <img class="split-img" src="./img/demo-clinica-sonrisa.jpg" alt="Atención odontológica enfocada en el bienestar del paciente" width="840" height="630" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+
+        <!-- FICTIONAL DEMO SPECIALIST PROFILE (HONESTLY LABELED) -->
+        <div class="split-card" id="especialista">
+          <picture>
+            <source srcset="./img/demo-clinica-doctora-lg.webp" type="image/webp" />
+            <img class="split-img" src="./img/demo-clinica-doctora.jpg" alt="Retrato ilustrativo de especialista para página de demostración" width="840" height="630" loading="lazy" decoding="async" />
+          </picture>
+          <div>
+            <span class="fictional-badge">Perfil ilustrativo de demostración</span>
+            <h2>Dra. Camila Paredes</h2>
+            <p style="margin-bottom:10px;"><strong>Área de ejemplo:</strong> Odontología General y Estética (datos ficticios).</p>
+            <p>Aquí se presenta la trayectoria real del profesional, su enfoque de atención y su forma de trabajo. En tu página personalizada incluimos exclusivamente tu fotografía, formación académica verificada y registro profesional real.</p>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Espacio dedicado a tu formación y especialidad verificada.</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Horario referencial de atención: Lunes a Sábado, 09:00 a 19:00.</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Compatible con consultorios individuales o clínicas con varios especialistas.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CONTACT & LOCATION DEMO INFO -->
+        <div class="info-strip" id="contacto">
+          <div class="info-box">
+            <small>Ubicación ilustrativa</small>
+            <h3>Quito, Ecuador (Muestra)</h3>
+            <p>Aquí se coloca tu dirección exacta, referencia de llegada y botón directo a Google Maps.</p>
+          </div>
+          <div class="info-box">
+            <small>Horarios de muestra</small>
+            <h3>Lunes a Sábado</h3>
+            <p>09:00 a 19:00 · Domingos cerrado. Adaptable a tus franjas reales de atención.</p>
+          </div>
+          <div class="info-box">
+            <small>Contacto de prueba</small>
+            <h3>WhatsApp 099 977 2205</h3>
+            <p>Las solicitudes de esta demo llegan al número comercial de prueba de EcuadorDigital Express.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCREET COMMERCIAL ADAPTABILITY SECTION -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="adapt-card">
+          <div>
+            <h2>¿Quieres una web y agenda así para tu consultorio?</h2>
+            <p>Personalizamos este diseño con tu marca, tus servicios, horarios y tu propio WhatsApp por <strong>$50 USD pago único</strong>.</p>
+            <div class="niche-chips" aria-label="Rubros compatibles">
+              <span class="niche-chip">Clínicas</span>
+              <span class="niche-chip">Consultorios médicos</span>
+              <span class="niche-chip">Odontólogos</span>
+              <span class="niche-chip">Spas</span>
+              <span class="niche-chip">Veterinarias</span>
+              <span class="niche-chip">Centros de estética</span>
+            </div>
+          </div>
+          <div class="adapt-actions">
+            <a class="btn btn--primary" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20prob%C3%A9%20la%20demo%20de%20cl%C3%ADnica%20y%20quiero%20una%20versi%C3%B3n%20personalizada%20para%20mi%20negocio.%20Servicio%3A%20Web%20con%20Agenda%20de%20Citas%20(%2450%20USD).%20Tipo%20de%20negocio%3A%20Cl%C3%ADnica%20%2F%20Consultorio%20%2F%20Spa%20%2F%20Veterinaria.%20Secci%C3%B3n%3A%20Demo%20Cl%C3%ADnica%20-%20Bloque%20comercial." target="_blank" rel="noopener noreferrer">
+              Pedir mi versión ($50)
+            </a>
+            <a class="btn btn--secondary" href="./index.html">Ver detalles del servicio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Aurelia Dental Studio — Clínica ficticia de demostración por <a href="./index.html">EcuadorDigital Express</a></span>
+      <a href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20tengo%20una%20consulta%20desde%20la%20demo%20de%20cl%C3%ADnica.%20Secci%C3%B3n%3A%20Pie%20de%20p%C3%A1gina." target="_blank" rel="noopener noreferrer">WhatsApp 099 977 2205</a>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: APPOINTMENT REVIEW & CONFIRMATION BEFORE WHATSAPP -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="confirm-title">Revisa tu solicitud de cita</h3>
+        <button type="button" class="modal-close" data-close-modal="confirm-modal" aria-label="Cerrar resumen">×</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">Verifica tus datos antes de abrir WhatsApp. Tu cita quedará pendiente de confirmación por el consultorio.</p>
+      <div class="confirm-list" id="confirm-list"></div>
+      <div class="modal-actions">
+        <a id="btn-confirm-send" class="btn btn--wa btn--full" href="#" target="_blank" rel="noopener noreferrer">
+          Abrir WhatsApp y enviar solicitud
+        </a>
+        <button type="button" class="btn btn--secondary btn--full" data-close-modal="confirm-modal">Modificar datos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: REAL RECEPTION QR CODE -->
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="qr-title">Código QR para recepción</h3>
+        <button type="button" class="modal-close" data-close-modal="qr-modal" aria-label="Cerrar código QR">×</button>
+      </div>
+
+      <div class="qr-stand">
+        <h4>Aurelia Dental Studio</h4>
+        <p>Escanea para ver tratamientos y solicitar tu cita</p>
+        <img class="qr-img" id="qr-code-img" src="./assets/qr-clinica.svg" width="200" height="200" alt="Código QR real hacia la agenda digital de demostración" />
+        <div class="qr-url">gameluxd22.github.io/ecuador-digital-express/demo-clinica-citas.html</div>
+      </div>
+
+      <ol class="qr-steps">
+        <li>Descarga el archivo PNG en alta resolución o imprime esta tarjeta.</li>
+        <li>Colócalo en tu mostrador de recepción, sala de espera o tarjetas de presentación.</li>
+        <li>Tus pacientes lo escanean con su cámara y acceden directo a tu agenda.</li>
+      </ol>
+
+      <div class="qr-actions">
+        <a class="btn btn--primary btn--sm" id="btn-download-qr" href="./assets/qr-clinica.png" download="QR-Agenda-Aurelia-Dental.png">
+          Descargar PNG
+        </a>
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-print-qr">
+          Imprimir tarjeta
+        </button>
+      </div>
+      <button type="button" class="btn btn--secondary btn--sm btn--full qr-print-hide" id="btn-copy-qr">Copiar enlace</button>
+    </div>
+  </div>
+
+  <script src="./assets/demo-clinica.js" defer></script>
 </body>
 </html>
