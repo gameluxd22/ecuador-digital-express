@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soluciones Digitales Express Ecuador — Web + Menú QR ($50) y Kit SRI 2026-2027 ($10)</title>
+  <style>
+    :root {
+      --bg: #07111f; --surface: #0f1e33; --surface-2: #162944;
+      --accent: #10b981; --accent-2: #34d399; --gold: #f59e0b;
+      --text: #f8fafc; --muted: #94a3b8; --border: #243b5a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1080px; margin: 0 auto; padding: 18px 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+    .brand span { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #052e16; text-decoration: none;
+      padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 14px;
+    }
+    .hero { max-width: 960px; margin: 0 auto; padding: 48px 20px 32px; text-align: center; }
+    .pill {
+      display: inline-block; background: rgba(16,185,129,.14); color: var(--accent-2);
+      border: 1px solid rgba(16,185,129,.35); padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; letter-spacing: -1px; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 680px; margin: 0 auto 28px; }
+    .grid {
+      max-width: 1040px; margin: 0 auto 48px; padding: 0 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16,185,129,.25), 0 20px 40px rgba(0,0,0,.35); }
+    .tag {
+      position: absolute; top: -12px; right: 20px; background: var(--accent); color: #052e16;
+      font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; text-transform: uppercase;
+    }
+    .card h2 { font-size: 22px; margin-bottom: 8px; }
+    .card .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+    .price { font-size: 40px; font-weight: 900; color: var(--accent-2); letter-spacing: -1px; }
+    .old-price { color: var(--muted); text-decoration: line-through; font-size: 18px; }
+    .price-note { color: var(--muted); font-size: 13px; }
+    ul { list-style: none; margin-bottom: 24px; }
+    li { padding: 7px 0; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,.05); }
+    li::before { content: "✓ "; color: var(--accent); font-weight: 900; }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      display: block; text-align: center; text-decoration: none; padding: 13px 18px;
+      border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .pay-box {
+      max-width: 1000px; margin: 0 auto 48px; padding: 24px 20px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; text-align: center;
+    }
+    .pay-box h3 { margin-bottom: 8px; font-size: 18px; }
+    .pay-methods { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .pay-chip {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 20px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">Ecuador<span>Digital</span> Express</div>
+    <a class="nav-cta" href="#ofertas">Ver Ofertas</a>
+  </nav>
+
+  <section class="hero">
+    <div class="pill">🇪🇨 Soluciones Reales • Entrega Inmediata en Ecuador • Sin Mensualidades</div>
+    <h1>Herramientas listas hoy para vender más y ahorrar en tus impuestos 2027</h1>
+    <p>Dos soluciones prácticas diseñadas específicamente para emprendedores, negocios locales y profesionales en Ecuador. Pago único directo por DeUna, transferencia bancaria o PayPhone.</p>
+  </section>
+
+  <section class="grid" id="ofertas">
+    <!-- OFERTA 1: B2B WEB + QR -->
+    <div class="card featured">
+      <div class="tag">Más Rentable • Entrega 24h</div>
+      <div>
+        <h2>Web Comercial + Menú / Catálogo QR</h2>
+        <p class="sub">Para restaurantes, cafeterías, clínicas, barberías y negocios locales que quieren recibir pedidos organizados por WhatsApp.</p>
+        <div class="price-row">
+          <span class="price">$50</span>
+          <span class="old-price">$150</span>
+          <span class="price-note">USD pago único</span>
+        </div>
+        <ul>
+          <li>Página web móvil rápida con tu logo, colores y precios</li>
+          <li>Carrito interactivo que envía el pedido formateado a tu WhatsApp</li>
+          <li>Código QR en alta resolución listo para imprimir en mesas o mostrador</li>
+          <li>Alojamiento gratuito permanente (sin pagos mensuales ni comisiones)</li>
+          <li>Entrega garantizada en 24 horas + 1 ronda de ajustes gratis</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/593999772205?text=Hola!%20Quiero%20el%20Pack%20Web%20%2B%20Men%C3%BA%20QR%20de%20%2450%20para%20mi%20negocio" target="_blank">📲 Solicitar mi Web + QR ($50)</a>
+        <a class="btn btn-secondary" href="./demo-restaurante-qr.html" target="_blank">🍔 Demo 1: Restaurante / Menú QR</a>
+        <a class="btn btn-secondary" href="./demo-clinica-citas.html" target="_blank">🦷 Demo 2: Clínica / Estética / Citas</a>
+      </div>
+    </div>
+
+    <!-- OFERTA 2: KIT EXCEL SRI 2026-2027 -->
+    <div class="card">
+      <div class="tag" style="background:var(--gold);color:#451a03;">Temporada SRI Ene–Feb 2027</div>
+      <div>
+        <h2>Kit Excel SRI 2026–2027 Ecuador</h2>
+        <p class="sub">Calcula tu Proyección de Gastos Personales 2027 (SRI-GP) y organiza tus facturas para el Anexo 2026 que vence en febrero 2027.</p>
+        <div class="price-row">
+          <span class="price">$10</span>
+          <span class="old-price">$25</span>
+          <span class="price-note">USD entrega inmediata</span>
+        </div>
+        <ul>
+          <li>Actualizado con tabla oficial IR 2027 (Res. NAC-DGERCGC26-00000045)</li>
+          <li>Incluye tabla IR 2026 y Canasta Básica $821.80 (Anexo Feb 2027)</li>
+          <li>Cálculo automático de rebaja 18% según cargas familiares (0 a 5+)</li>
+          <li>Registro de hasta 200 facturas por los 6 rubros oficiales SRI</li>
+          <li>Dashboard visual + calendario por 9no dígito + Guía Rápida incluida</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/593999772205?text=Hola!%20Quiero%20el%20Kit%20Excel%20SRI%202026-2027%20(%2410)" target="_blank">📥 Comprar Kit Excel SRI ($10)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pay-box">
+    <h3>💳 Métodos de Pago Disponibles en Ecuador (Confirmación Inmediata)</h3>
+    <p style="color:var(--muted);font-size:14px;">Sin complicaciones ni recargos ocultos. Envías tu comprobante y recibes entrega inmediata.</p>
+    <div class="pay-methods">
+      <span class="pay-chip">⚡ DeUna (0% comisión)</span>
+      <span class="pay-chip">🏦 Transferencia Pichincha / Guayaquil / Produbanco</span>
+      <span class="pay-chip">💳 Tarjeta Crédito/Débito vía PayPhone</span>
+    </div>
+  </section>
+
+  <footer>
+    EcuadorDigital Express • Atención directa por WhatsApp: <a href="https://wa.me/593999772205" style="color:#34d399;text-decoration:none;font-weight:700;">099 977 2205</a> • Ecuador 2026–2027
+  </footer>
+</body>
+</html>
