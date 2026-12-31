@@ -1,580 +1,769 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EcuadorDigital Express — Páginas Web + Menú QR y Citas por WhatsApp en 24h</title>
-  <meta name="description" content="Páginas web comerciales, menús digitales QR y sistemas de citas conectados a WhatsApp para negocios en Ecuador. Entrega en 24 horas, $50 pago único, sin mensualidades." />
+  <title>EcuadorDigital Express | Páginas Web Comerciales, Menús QR y Citas WhatsApp ($50)</title>
+  <meta name="description" content="Diseñamos páginas web comerciales, menús digitales QR y sistemas de citas conectados a WhatsApp para negocios en Ecuador. Pago único de $50 USD por diseño y publicación inicial." />
+  <link rel="canonical" href="https://gameluxd22.github.io/ecuador-digital-express/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta name="theme-color" content="#065F46" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_EC" />
+  <meta property="og:site_name" content="EcuadorDigital Express" />
+  <meta property="og:title" content="EcuadorDigital Express — Webs Comerciales, Menús QR y Citas por WhatsApp ($50)" />
+  <meta property="og:description" content="Soluciones web rápidas para restaurantes, clínicas y negocios en Ecuador. Prueba los demos interactivos en vivo y solicita tu versión personalizada." />
+  <meta property="og:url" content="https://gameluxd22.github.io/ecuador-digital-express/" />
+  <meta property="og:image" content="https://gameluxd22.github.io/ecuador-digital-express/img/og-ecuadordigital.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EcuadorDigital Express — Páginas Web + Menú QR y Citas WhatsApp ($50)" />
+  <meta name="twitter:description" content="Páginas web comerciales optimizadas para celular en Ecuador. Pago único de $50 USD." />
+  <meta name="twitter:image" content="https://gameluxd22.github.io/ecuador-digital-express/img/og-ecuadordigital.jpg" />
+
+  <!-- Preload LCP Image & Fonts -->
+  <link rel="preload" as="image" type="image/webp" href="./img/demo-rest-hero-sm.webp" media="(max-width: 680px)" />
+  <link rel="preload" as="image" type="image/webp" href="./img/demo-rest-hero.webp" media="(min-width: 681px)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #050a14;
-      --surface: #0b1324;
-      --surface-2: #111d35;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(16, 185, 129, 0.45);
-      --accent: #10b981;
-      --accent-bright: #34d399;
-      --accent-glow: rgba(16, 185, 129, 0.22);
-      --cyan: #06b6d4;
-      --gold: #f59e0b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.025em; }
-    a { color: inherit; text-decoration: none; }
+  <link rel="stylesheet" href="./assets/styles.css" />
 
-    /* Ambient Background */
-    .bg-glow {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background:
-        radial-gradient(650px circle at 15% 10%, rgba(16, 185, 129, 0.13), transparent 60%),
-        radial-gradient(600px circle at 85% 20%, rgba(6, 182, 212, 0.11), transparent 60%),
-        radial-gradient(800px circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 60%);
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "EcuadorDigital Express",
+    "url": "https://gameluxd22.github.io/ecuador-digital-express/",
+    "image": "https://gameluxd22.github.io/ecuador-digital-express/img/og-ecuadordigital.jpg",
+    "description": "Diseño y publicación de páginas web comerciales, menús digitales con código QR y sistemas de reserva de citas conectados a WhatsApp para negocios en Ecuador.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Ecuador"
+    },
+    "telephone": "+593999772205",
+    "priceRange": "$50 USD",
+    "makesOffer": {
+      "@type": "Offer",
+      "name": "Página Web Comercial + Menú QR o Agenda de Citas WhatsApp",
+      "price": "50",
+      "priceCurrency": "USD",
+      "url": "https://gameluxd22.github.io/ecuador-digital-express/#precios"
     }
-
-    /* Sticky Navbar */
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(5, 10, 20, 0.82); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
-    .logo-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
-      display: grid; place-items: center; color: #041e14; font-weight: 900; font-size: 16px;
-    }
-    .logo span { color: var(--accent-bright); }
-    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); font-weight: 500; }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px;
-      cursor: pointer; border: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #059669);
-      color: #032217; box-shadow: 0 8px 24px var(--accent-glow);
-    }
-    .btn-primary:hover { box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35); }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04); color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255,255,255,0.25); }
-
-    /* Hero Split */
-    .hero {
-      max-width: 1140px; margin: 0 auto; padding: 64px 20px 56px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--accent-bright); padding: 6px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; margin-bottom: 18px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-bright); }
-    .hero h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin-bottom: 18px; }
-    .hero h1 .grad {
-      background: linear-gradient(90deg, #34d399, #22d3ee);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p.lead { color: var(--muted); font-size: 17px; margin-bottom: 28px; max-width: 560px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .trust-row {
-      display: flex; flex-wrap: wrap; gap: 18px; padding-top: 20px;
-      border-top: 1px solid var(--border); font-size: 13px; color: var(--muted);
-    }
-    .trust-row strong { color: var(--text); }
-
-    /* Interactive Phone Mockup in Hero */
-    .phone-stage { display: flex; justify-content: center; position: relative; }
-    .phone {
-      width: 310px; background: #0c1426; border: 6px solid #1e293b; border-radius: 36px;
-      box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
-      overflow: hidden; position: relative;
-    }
-    .phone-notch {
-      width: 110px; height: 22px; background: #1e293b; margin: 0 auto;
-      border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;
-    }
-    .phone-body { padding: 14px; }
-    .ph-head {
-      background: linear-gradient(135deg, #065f46, #0f766e);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
-    }
-    .ph-head small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; }
-    .ph-head h4 { font-size: 16px; margin-top: 2px; }
-    .ph-item {
-      background: #131f38; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .ph-item b { font-size: 13px; display: block; }
-    .ph-item span { font-size: 11px; color: var(--muted); }
-    .ph-price { color: var(--accent-bright); font-weight: 800; font-size: 13px; }
-    .ph-wa {
-      margin-top: 10px; background: #25d366; color: #052e16; font-weight: 800;
-      text-align: center; padding: 11px; border-radius: 12px; font-size: 13px;
-      display: block;
-    }
-    .float-badge {
-      position: absolute; bottom: 18px; left: -12px;
-      background: #0f1e36; border: 1px solid var(--border-strong);
-      padding: 10px 14px; border-radius: 14px; box-shadow: 0 14px 30px rgba(0,0,0,0.45);
-      font-size: 12px;
-    }
-    .float-badge strong { color: var(--accent-bright); display: block; font-size: 15px; }
-
-    /* Sections */
-    .section { max-width: 1140px; margin: 0 auto; padding: 56px 20px; }
-    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
-    .sec-head h2 { font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 10px; }
-    .sec-head p { color: var(--muted); font-size: 16px; }
-
-    /* Comparison Table (Why $50 vs Agency $350) */
-    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-    .box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
-    }
-    .box.win { border-color: var(--border-strong); background: linear-gradient(180deg, rgba(16,185,129,0.08), var(--surface)); }
-    .box h3 { font-size: 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .box ul { list-style: none; }
-    .box li { padding: 9px 0; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #cbd5e1; }
-    .box.bad li::before { content: "✕ "; color: #f87171; font-weight: 800; }
-    .box.win li::before { content: "✓ "; color: var(--accent-bright); font-weight: 900; }
-
-    /* Interactive Demos Showcase */
-    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
-    .demo-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      transition: border-color .2s ease, transform .2s ease;
-    }
-    .demo-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
-    .demo-banner {
-      padding: 26px 24px 20px;
-      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(6,182,212,0.08));
-      border-bottom: 1px solid var(--border);
-    }
-    .demo-banner.cyan { background: linear-gradient(135deg, rgba(6,182,212,0.18), rgba(59,130,246,0.08)); }
-    .demo-banner.gold { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(16,185,129,0.08)); }
-    .demo-tag {
-      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.1); margin-bottom: 10px;
-    }
-    .demo-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: space-between; }
-    .demo-body p { color: var(--muted); font-size: 14px; }
-    .demo-feats { list-style: none; }
-    .demo-feats li { font-size: 13px; padding: 5px 0; color: #cbd5e1; }
-    .demo-feats li::before { content: "• "; color: var(--accent-bright); font-weight: 900; }
-
-    /* Process Steps */
-    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-    .step-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
-    }
-    .step-num {
-      width: 36px; height: 36px; border-radius: 10px; background: rgba(16,185,129,0.15);
-      color: var(--accent-bright); font-weight: 800; display: grid; place-items: center; margin-bottom: 14px;
-    }
-    .step-card h3 { font-size: 17px; margin-bottom: 6px; }
-    .step-card p { color: var(--muted); font-size: 14px; }
-
-    /* Pricing / Offers */
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: stretch; }
-    .price-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      padding: 32px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
-    }
-    .price-card.pop {
-      border: 2px solid var(--accent);
-      box-shadow: 0 24px 60px rgba(16, 185, 129, 0.14);
-    }
-    .pop-ribbon {
-      position: absolute; top: -13px; left: 28px;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-      color: #032217; font-size: 11px; font-weight: 900; padding: 5px 14px; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.05em;
-    }
-    .price-val { display: flex; align-items: baseline; gap: 10px; margin: 16px 0; }
-    .price-val strong { font-size: 46px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--accent-bright); line-height: 1; }
-    .price-val s { color: var(--muted); font-size: 19px; }
-    .price-val span { color: var(--muted); font-size: 13px; }
-    .price-img {
-      width: 100%; border-radius: 14px; border: 1px solid var(--border);
-      margin-bottom: 18px; display: block; object-fit: cover; max-height: 220px;
-    }
-
-    /* FAQ */
-    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-    .faq-item h4 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
-    .faq-item p { font-size: 13.5px; color: var(--muted); }
-
-    /* Payment Bar & Footer */
-    .pay-strip {
-      background: linear-gradient(135deg, #0b182e, #0c2426);
-      border: 1px solid var(--border-strong); border-radius: 22px;
-      padding: 32px 24px; text-align: center;
-    }
-    .pay-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 22px; }
-    .chip {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-    }
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 20px; text-align: center;
-      color: var(--muted); font-size: 13px;
-    }
-
-    /* Floating WhatsApp Button */
-    .wa-float {
-      position: fixed; bottom: 20px; right: 20px; z-index: 50;
-      background: #25d366; color: #052e16; font-weight: 800; font-size: 14px;
-      padding: 13px 18px; border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
-      display: flex; align-items: center; gap: 8px;
-    }
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding-top: 36px; text-align: center; }
-      .hero p.lead { margin-left: auto; margin-right: auto; }
-      .hero-ctas, .trust-row { justify-content: center; }
-      .nav-links { display: none; }
-      .float-badge { left: 8px; bottom: 10px; }
-    }
-  </style>
+  }
+  </script>
 </head>
 <body>
-  <div class="bg-glow"></div>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
 
-  <div class="nav-wrap">
-    <nav class="nav">
-      <a class="logo" href="#">
-        <div class="logo-mark">EC</div>
-        Ecuador<span>Digital</span> Express
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="EcuadorDigital Express Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 7h14M5 12h10M5 17h14" stroke="#ECFDF5" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="19" cy="12" r="2" fill="#34D399"/>
+          </svg>
+        </span>
+        <span>Ecuador<span class="brand-accent">Digital</span> Express</span>
       </a>
-      <div class="nav-links">
-        <a href="#demos">Demos en Vivo</a>
-        <a href="#como-funciona">Cómo Funciona</a>
-        <a href="#precios">Precios</a>
-        <a href="#faq">Preguntas</a>
-      </div>
-      <a class="btn btn-primary" href="https://wa.me/593999772205?text=Hola!%20Quiero%20informaci%C3%B3n%20para%20crear%20la%20p%C3%A1gina%20web%20de%20mi%20negocio" target="_blank">📲 Cotizar por WhatsApp</a>
-    </nav>
-  </div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div>
-      <div class="eyebrow"><span class="dot"></span> Entrega garantizada en 24 horas en todo Ecuador</div>
-      <h1>Tu negocio en internet hoy, recibiendo pedidos directo a tu <span class="grad">WhatsApp</span></h1>
-      <p class="lead">Diseñamos páginas web comerciales, menús digitales con código QR y agendas de citas rápidas para negocios ecuatorianos. <strong>Sin mensualidades, sin comisiones y lista en 24 horas.</strong></p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://wa.me/593999772205?text=Hola!%20Quiero%20mi%20P%C3%A1gina%20Web%20%2B%20QR%20de%20%2450%20para%20mi%20negocio" target="_blank">🚀 Quiero mi Web en 24h ($50)</a>
-        <a class="btn btn-outline" href="#demos">👀 Probar Demos Interactivas</a>
-      </div>
-      <div class="trust-row">
-        <div>⚡ <strong>24 horas</strong> de entrega</div>
-        <div>💵 <strong>$0/mes</strong> de mantenimiento</div>
-        <div>🇪🇨 <strong>DeUna / Transferencia / PayPhone</strong></div>
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a class="nav-link" href="#soluciones">Soluciones</a>
+        <a class="nav-link" href="#demos">Demos en vivo</a>
+        <a class="nav-link" href="#como-funciona">Cómo funciona</a>
+        <a class="nav-link" href="#precios">Precio y alcance</a>
+        <a class="nav-link" href="#faq">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cta-desktop" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20comercial%20(%2450%20USD).%20Tipo%20de%20negocio%3A%20Por%20definir.%20Secci%C3%B3n%3A%20Barra%20superior." target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.56 7.47L3 20.5l1.56-5.2A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Cotizar por WhatsApp
+        </a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="phone-stage" style="flex-direction:column;align-items:center;gap:14px;">
-      <div style="display:flex;gap:8px;background:rgba(255,255,255,0.05);padding:5px;border-radius:999px;border:1px solid var(--border);">
-        <button type="button" id="sw-rest" onclick="switchPhone('rest')" style="background:var(--accent);color:#032217;border:none;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;">Restaurante QR</button>
-        <button type="button" id="sw-clin" onclick="switchPhone('clin')" style="background:transparent;color:var(--muted);border:none;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;">Clínica / Spa</button>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil">
+      <div class="mobile-drawer-links">
+        <a href="#soluciones">Soluciones para negocios</a>
+        <a href="#demos">Demos interactivos en vivo</a>
+        <a href="#comparativa">Comparativa de valor</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#precios">Precio ($50) y alcance</a>
+        <a href="#faq">Preguntas frecuentes</a>
       </div>
-      <div class="phone" id="phone-rest">
-        <div class="phone-notch"></div>
-        <img src="./img/demo-rest-hero.jpg" alt="Vista Restaurante" style="width:100%;height:135px;object-fit:cover;display:block;" />
-        <div class="phone-body">
-          <div style="margin-bottom:10px;">
-            <small style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#f3c16e;font-weight:800;">Menú Digital QR • En Vivo</small>
-            <h4 style="font-size:16px;margin-top:2px;">La Brasa & Café</h4>
-          </div>
-          <div class="ph-item">
-            <div><b>Lomo Fino al Carbón</b><span>Término a elección + chimichurri</span></div>
-            <div class="ph-price">$13.90</div>
-          </div>
-          <div class="ph-item">
-            <div><b>Doble Smash Bacon</b><span>Cheddar + tocino + papas</span></div>
-            <div class="ph-price">$8.50</div>
-          </div>
-          <div class="ph-item">
-            <div><b>Costillas BBQ 6h</b><span>Glaseadas + papas rústicas</span></div>
-            <div class="ph-price">$11.90</div>
-          </div>
-          <a class="ph-wa" href="./demo-restaurante-qr.html" target="_blank">Abrir Demo Restaurante →</a>
-        </div>
-      </div>
-      <div class="phone" id="phone-clin" style="display:none;background:#f8faf9;color:#0f172a;border-color:#cbd5e1;">
-        <div class="phone-notch" style="background:#cbd5e1;"></div>
-        <img src="./img/demo-clinica-hero.jpg" alt="Vista Clínica" style="width:100%;height:135px;object-fit:cover;display:block;" />
-        <div class="phone-body">
-          <div style="margin-bottom:10px;">
-            <small style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#0d6e66;font-weight:800;">Agenda Digital • En Vivo</small>
-            <h4 style="font-size:16px;margin-top:2px;color:#0f172a;">Aurelia Dental Studio</h4>
-          </div>
-          <div class="ph-item" style="background:#fff;border-color:#e2e8f0;">
-            <div><b style="color:#0f172a;">Profilaxis + 3D</b><span style="color:#64748b;">40 min · Diagnóstico</span></div>
-            <div class="ph-price" style="color:#0d6e66;">$25</div>
-          </div>
-          <div class="ph-item" style="background:#fff;border-color:#e2e8f0;">
-            <div><b style="color:#0f172a;">Blanqueamiento LED</b><span style="color:#64748b;">50 min · 1 sesión</span></div>
-            <div class="ph-price" style="color:#0d6e66;">$65</div>
-          </div>
-          <div class="ph-item" style="background:#fff;border-color:#e2e8f0;">
-            <div><b style="color:#0f172a;">Próximo turno hoy</b><span style="color:#64748b;">09:30 · 15:00 · 16:30</span></div>
-            <div class="ph-price" style="color:#16a34a;">Libre</div>
-          </div>
-          <a class="ph-wa" style="background:#0d6e66;color:#fff;" href="./demo-clinica-citas.html" target="_blank">Abrir Demo Clínica →</a>
-        </div>
-      </div>
-      <div class="float-badge" style="position:static;">
-        <strong>$50 pago único · Entrega 24h</strong>
-        Sin mensualidades · Adaptable a cualquier negocio
-      </div>
+      <a class="btn btn--primary btn--full" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20comercial%20(%2450%20USD).%20Tipo%20de%20negocio%3A%20Por%20definir.%20Secci%C3%B3n%3A%20Men%C3%BA%20m%C3%B3vil." target="_blank" rel="noopener noreferrer">
+        Cotizar por WhatsApp · 099 977 2205
+      </a>
     </div>
-    <script>
-      function switchPhone(mode) {
-        const isRest = mode === 'rest';
-        document.getElementById('phone-rest').style.display = isRest ? 'block' : 'none';
-        document.getElementById('phone-clin').style.display = isRest ? 'none' : 'block';
-        const b1 = document.getElementById('sw-rest'), b2 = document.getElementById('sw-clin');
-        b1.style.background = isRest ? 'var(--accent)' : 'transparent';
-        b1.style.color = isRest ? '#032217' : 'var(--muted)';
-        b2.style.background = isRest ? 'transparent' : '#06b6d4';
-        b2.style.color = isRest ? 'var(--muted)' : '#042f2e';
-      }
-    </script>
-  </section>
+  </header>
 
-  <!-- COMPARISON -->
-  <section class="section">
-    <div class="sec-head">
-      <h2>¿Por qué pagar $350 y esperar 3 semanas?</h2>
-      <p>Eliminamos lo innecesario para entregarte exactamente lo que hace vender a un negocio local en Ecuador.</p>
-    </div>
-    <div class="compare-grid">
-      <div class="box bad">
-        <h3>Agencia Tradicional <span style="color:#f87171;font-size:16px;">$250–$600</span></h3>
-        <ul>
-          <li>Tardan de 2 a 4 semanas en entregar</li>
-          <li>Cobran hosting y mantenimiento cada mes o año</li>
-          <li>Páginas lentas que el cliente cierra en el celular</li>
-          <li>Formularios que nadie llena ni revisa</li>
-        </ul>
-      </div>
-      <div class="box win">
-        <h3>EcuadorDigital Express <span style="color:var(--accent-bright);font-size:18px;">$50 único</span></h3>
-        <ul>
-          <li>Entregada funcionando en <strong>24 horas</strong></li>
-          <li><strong>$0 de mensualidades</strong> (alojamiento HTTPS gratis permanente)</li>
-          <li>Diseñada primero para celular: carga instantánea</li>
-          <li>Botón directo a tu WhatsApp con pedido o cita ya armada</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- DEMOS -->
-  <section class="section" id="demos">
-    <div class="sec-head">
-      <h2>Prueba nuestras demos reales en tu celular</h2>
-      <p>No compres promesas: toca los botones, arma un pedido o agenda una cita y comprueba la velocidad y diseño.</p>
-    </div>
-    <div class="demo-grid">
-      <div class="demo-card">
-        <img src="./img/demo-rest-hero.jpg" alt="Demo Restaurante La Brasa & Café" style="width:100%;height:190px;object-fit:cover;display:block;border-bottom:1px solid var(--border);" />
-        <div class="demo-body">
-          <div>
-            <span class="demo-tag" style="color:var(--accent-bright);">Restaurantes · Cafeterías · Comida</span>
-            <h3 style="margin-bottom:8px;">La Brasa & Café — Menú Digital QR</h3>
-            <p>Estética gastronómica premium con fotografía, buscador de platos, carrito interactivo y pedido directo a WhatsApp.</p>
-          </div>
-          <ul class="demo-feats">
-            <li>Categorías, buscador y cálculo automático del total</li>
-            <li>Modalidad: mesa, retiro en local o delivery</li>
-            <li>Código QR imprimible incluido gratis</li>
-          </ul>
-          <a class="btn btn-primary" href="./demo-restaurante-qr.html" target="_blank">Ver Demo Restaurante en Vivo →</a>
-        </div>
-      </div>
-
-      <div class="demo-card">
-        <img src="./img/demo-clinica-hero.jpg" alt="Demo Clínica Aurelia Dental Studio" style="width:100%;height:190px;object-fit:cover;display:block;border-bottom:1px solid var(--border);" />
-        <div class="demo-body">
-          <div>
-            <span class="demo-tag" style="color:#22d3ee;">Clínicas · Spas · Veterinarias · Barberías</span>
-            <h3 style="margin-bottom:8px;">Aurelia Dental — Web + Citas WhatsApp</h3>
-            <p>Diseño clínico luminoso de alta confianza con catálogo de tratamientos, perfil de especialista y reserva de horarios en 1 clic.</p>
-          </div>
-          <ul class="demo-feats">
-            <li>Selector interactivo de tratamiento, fecha y hora</li>
-            <li>Perfil profesional y reseñas verificables</li>
-            <li>QR de recepción incluido listo para imprimir</li>
-          </ul>
-          <a class="btn btn-outline" href="./demo-clinica-citas.html" target="_blank">Ver Demo Clínica / Spa en Vivo →</a>
-        </div>
-      </div>
-
-      <div class="demo-card">
-        <img src="./img/promo-kit-sri.jpg" alt="Kit Excel SRI 2026-2027 Ecuador" style="width:100%;height:190px;object-fit:cover;display:block;border-bottom:1px solid var(--border);" />
-        <div class="demo-body">
-          <div>
-            <span class="demo-tag" style="color:#fbbf24;">Temporada SRI Ene–Feb 2027</span>
-            <h3 style="margin-bottom:8px;">Kit Excel SRI Ecuador 2026–2027</h3>
-            <p>Herramienta automatizada para empleados y profesionales: calcula tu Proyección SRI-GP 2027 y consolida tus facturas para el Anexo 2026.</p>
-          </div>
-          <ul class="demo-feats">
-            <li>Tabla oficial IR 2027 (Res. NAC-DGERCGC26-00000045)</li>
-            <li>Rebaja 18% automática por cargas familiares + CFB $821.80</li>
-            <li>Entrega inmediata hoy mismo por $10 USD</li>
-          </ul>
-          <a class="btn btn-outline" href="#precios">Ver Kit SRI ($10) →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="section" id="como-funciona">
-    <div class="sec-head">
-      <h2>Tu web lista en 3 pasos simples</h2>
-      <p>Sin reuniones eternas ni tecnicismos. Tú nos pasas tus datos por WhatsApp y nosotros hacemos todo.</p>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Nos escribes por WhatsApp</h3>
-        <p>Nos envías el nombre de tu negocio, logo (si tienes), lista de productos/servicios con precios y tu número de WhatsApp.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>Diseñamos en 24 horas</h3>
-        <p>Construimos tu página personalizada con tus colores, catálogo interactivo y código QR de alta resolución listo para imprimir.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>Revisas y publicamos</h3>
-        <p>Pruebas tu enlace en vivo en tu celular. Incluye 1 ronda de ajustes gratis para que quede exactamente como la quieres.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section class="section" id="precios">
-    <div class="sec-head">
-      <h2>Precios claros de lanzamiento — Sin letra pequeña</h2>
-      <p>Pagas una sola vez. Sin suscripciones ocultas ni comisiones por tus ventas.</p>
-    </div>
-    <div class="pricing-grid">
-      <div class="price-card pop">
-        <div class="pop-ribbon">Más Solicitado • Negocios Ecuador</div>
+  <main id="contenido-principal">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
         <div>
-          <img class="price-img" src="./img/promo-web-qr.jpg" alt="Tu Web + Menú QR en 24h por $50 pago único" />
-          <h3>Pack Web Comercial + Menú / Catálogo QR</h3>
-          <div class="price-val">
-            <strong>$50</strong>
-            <s>$150</s>
-            <span>USD pago único</span>
+          <span class="eyebrow-label">Diseño web comercial para negocios en Ecuador</span>
+          <h1 class="hero-title">Páginas web, menús QR y agendas conectadas directo a tu WhatsApp.</h1>
+          <p class="hero-subtitle">
+            Creamos sitios rápidos y claros para restaurantes, clínicas, consultorios y negocios locales que necesitan proyectar confianza profesional y recibir pedidos o citas organizadas directo al celular.
+          </p>
+
+          <div class="hero-price-inline">
+            <span class="hero-price-amount">$50 USD</span>
+            <span class="hero-price-note">Pago único por diseño y publicación inicial · Sin comisiones por venta</span>
           </div>
-          <ul class="demo-feats" style="margin-bottom:20px;">
-            <li>Página web rápida optimizada 100% para celulares</li>
-            <li>Carrito de pedidos o agenda de citas conectada a tu WhatsApp</li>
-            <li>Código QR en alta calidad listo para mesas o mostrador</li>
-            <li>Alojamiento HTTPS gratuito permanente (sin mensualidades)</li>
-            <li>Entrega garantizada en 24 horas + 1 ronda de cambios gratis</li>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20quiero%20solicitar%20mi%20p%C3%A1gina%20web%20comercial%20de%20%2450%20USD.%20Tipo%20de%20negocio%3A%20Por%20definir.%20Secci%C3%B3n%3A%20Portada%20principal." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.56 7.47L3 20.5l1.56-5.2A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Solicitar mi web por WhatsApp
+            </a>
+            <a class="btn btn--secondary" href="#demos">
+              Probar demos en vivo
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="hero-points">
+            <li>
+              <strong>Entrega estimada en 24h</strong>
+              <span>Una vez recibidos tus textos, precios y fotos</span>
+            </li>
+            <li>
+              <strong>Optimizada para celular</strong>
+              <span>Carga ligera pensada para redes móviles 4G</span>
+            </li>
+            <li>
+              <strong>Pago local en Ecuador</strong>
+              <span>DeUna, transferencia bancaria o PayPhone</span>
+            </li>
           </ul>
         </div>
-        <a class="btn btn-primary" style="width:100%;" href="https://wa.me/593999772205?text=Hola!%20Quiero%20contratar%20el%20Pack%20Web%20%2B%20QR%20de%20%2450%20para%20mi%20negocio" target="_blank">📲 Empezar mi Web por WhatsApp ($50)</a>
-      </div>
 
-      <div class="price-card">
+        <!-- INTERACTIVE DEVICE PREVIEW -->
+        <div class="preview-stage">
+          <div class="preview-tabs" role="tablist" aria-label="Vista previa interactiva de demos">
+            <button type="button" class="preview-tab" id="tab-rest" role="tab" aria-selected="true" aria-controls="panel-rest" data-preview-target="rest">
+              Restaurante QR
+            </button>
+            <button type="button" class="preview-tab" id="tab-clin" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-clin" data-preview-target="clin">
+              Clínica y citas
+            </button>
+          </div>
+
+          <div class="device-frame">
+            <!-- Panel 1: Restaurant -->
+            <div class="device-screen device-screen--dark" id="panel-rest" role="tabpanel" aria-labelledby="tab-rest" data-preview-panel="rest">
+              <div class="device-media">
+                <picture>
+                  <source srcset="./img/demo-rest-hero-sm.webp 540w, ./img/demo-rest-hero.webp 960w" sizes="(max-width: 680px) 92vw, 330px" type="image/webp" />
+                  <img src="./img/demo-rest-hero.jpg" alt="Vista previa del Menú Digital QR para restaurantes La Brasa y Café" width="960" height="540" fetchpriority="high" decoding="async" />
+                </picture>
+              </div>
+              <div class="device-body">
+                <div class="device-kicker">Menú Digital QR · Demo en vivo</div>
+                <div class="device-title">La Brasa &amp; Café</div>
+                <div class="device-list">
+                  <div class="device-row">
+                    <div>
+                      <strong>Lomo Fino al Carbón 280g</strong>
+                      <small>Término personalizable + extras</small>
+                    </div>
+                    <span class="device-price">$13.90</span>
+                  </div>
+                  <div class="device-row">
+                    <div>
+                      <strong>Doble Smash Bacon</strong>
+                      <small>Cheddar + tocino + papas</small>
+                    </div>
+                    <span class="device-price">$8.50</span>
+                  </div>
+                  <div class="device-row">
+                    <div>
+                      <strong>Reserva de mesa y carrito</strong>
+                      <small>Envío estructurado a WhatsApp</small>
+                    </div>
+                    <span class="device-price">QR incluido</span>
+                  </div>
+                </div>
+                <a class="device-cta" href="./demo-restaurante-qr.html" target="_blank" rel="noopener noreferrer">
+                  Abrir demo restaurante
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Panel 2: Clinic -->
+            <div class="device-screen device-screen--light" id="panel-clin" role="tabpanel" aria-labelledby="tab-clin" data-preview-panel="clin" hidden>
+              <div class="device-media">
+                <picture>
+                  <source srcset="./img/demo-clinica-hero-sm.webp 540w, ./img/demo-clinica-hero.webp 960w" sizes="(max-width: 680px) 92vw, 330px" type="image/webp" />
+                  <img src="./img/demo-clinica-hero.jpg" alt="Vista previa de web médica con agenda de citas Aurelia Dental Studio" width="960" height="540" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="device-body">
+                <div class="device-kicker">Web + Agenda de Citas · Demo en vivo</div>
+                <div class="device-title">Aurelia Dental Studio</div>
+                <div class="device-list">
+                  <div class="device-row">
+                    <div>
+                      <strong>Profilaxis + Valoración 3D</strong>
+                      <small>40 min · Diagnóstico completo</small>
+                    </div>
+                    <span class="device-price">$25</span>
+                  </div>
+                  <div class="device-row">
+                    <div>
+                      <strong>Blanqueamiento LED</strong>
+                      <small>50 min · Sesión clínica</small>
+                    </div>
+                    <span class="device-price">$65</span>
+                  </div>
+                  <div class="device-row">
+                    <div>
+                      <strong>Selector de día y horario</strong>
+                      <small>Confirmación directa a WhatsApp</small>
+                    </div>
+                    <span class="device-price">QR incluido</span>
+                  </div>
+                </div>
+                <a class="device-cta" href="./demo-clinica-citas.html" target="_blank" rel="noopener noreferrer">
+                  Abrir demo clínica y citas
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <p class="preview-caption">Toca cualquiera de las vistas para probar el funcionamiento real en tu pantalla.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS / WHO IT'S FOR & PROBLEMS SOLVED -->
+    <section class="section section--alt" id="soluciones">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow-label">Para quién es y qué resuelve</span>
+          <h2>Diseñado para negocios que venden por atención directa</h2>
+          <p class="section-lead">Si tus clientes llegan por Instagram, Google Maps o recomendación y terminan escribiéndote al WhatsApp, tu página debe acelerar esa decisión.</p>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg class="icon icon--lg" viewBox="0 0 24 24" fill="none">
+                <path d="M3 5h6v6H3V5Zm12 0h6v6h-6V5ZM3 15h6v6H3v-6Zm12 2h2m4 0h-2m0-2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Restaurantes, cafeterías y comida</h3>
+            <p class="card-problem"><strong>Problema habitual:</strong> menús en PDF pesados que obligan a hacer zoom o fotos sueltas que generan pedidos confusos.</p>
+            <p class="card-solution"><strong>Solución:</strong> carta digital escaneable por QR con buscador, modificadores de platos, carrito con cálculo automático y pedido listo para enviar a tu WhatsApp.</p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg class="icon icon--lg" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 3v4M16 3v4M3 10h18M8 14h3m2 0h3m-8 3h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Clínicas, consultorios, spas y veterinarias</h3>
+            <p class="card-problem"><strong>Problema habitual:</strong> responder diez veces al día precios, ubicación y horarios disponibles antes de agendar una cita.</p>
+            <p class="card-solution"><strong>Solución:</strong> web profesional con servicios detallados, perfil del especialista y selector de fecha y hora que envía la solicitud ordenada a recepción por WhatsApp.</p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="card-icon" aria-hidden="true">
+              <svg class="icon icon--lg" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm0 4h18M8 14h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Negocios locales, talleres, hoteles y servicios</h3>
+            <p class="card-problem"><strong>Problema habitual:</strong> depender solo de redes sociales o mantener una página gratuita antigua llena de anuncios externos.</p>
+            <p class="card-solution"><strong>Solución:</strong> página comercial propia sin publicidad de terceros, con catálogo de servicios, mapa/horarios y botón de cotización directa a tu WhatsApp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMERCIAL DEMOS -->
+    <section class="section" id="demos">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow-label">Experiencia interactiva</span>
+          <h2>Prueba los dos demos reales antes de contratar</h2>
+          <p class="section-lead">Cada demostración es funcional: navega el catálogo, agrega productos o elige un horario y comprueba cómo llega el mensaje a WhatsApp.</p>
+        </div>
+
+        <div class="demos-grid">
+          <!-- Demo 1: Restaurant -->
+          <article class="demo-card" data-reveal>
+            <div class="demo-media">
+              <picture>
+                <source srcset="./img/demo-rest-hero-sm.webp 540w, ./img/demo-rest-hero.webp 960w" sizes="(max-width: 980px) 94vw, 540px" type="image/webp" />
+                <img src="./img/demo-rest-hero.jpg" alt="Demostración interactiva de Menú Digital QR para restaurantes" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+              <span class="demo-badge">Demo interactivo #1</span>
+            </div>
+            <div class="demo-body">
+              <div>
+                <div class="demo-category">Restaurantes · Cafeterías · Comida rápida · Bares</div>
+                <h3>Menú Digital QR + Pedidos y Reservas WhatsApp</h3>
+                <p class="demo-summary">Ejemplo modelo: <strong>La Brasa &amp; Café</strong>. Pensado para locales que atienden en mesa, retiro en local y delivery propio.</p>
+              </div>
+
+              <div class="demo-benefit">
+                <strong>Beneficio comercial:</strong> tus clientes eligen con claridad y el pedido llega desglosado con totales a tu WhatsApp, sin pagar comisiones por orden.
+              </div>
+
+              <ul class="check-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Filtros por categoría, buscador rápido y personalización de platos (término y extras).</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Carrito con cálculo automático y selección de mesa, retiro en local o entrega.</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Módulo de reserva de mesas y código QR listo para imprimir en mesas o mostrador.</span>
+                </li>
+              </ul>
+
+              <div class="demo-actions">
+                <a class="btn btn--secondary" href="./demo-restaurante-qr.html" target="_blank" rel="noopener noreferrer">
+                  Abrir demostración
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="btn btn--primary" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20vi%20el%20demo%20de%20Restaurante%20y%20quiero%20una%20versi%C3%B3n%20personalizada.%20Servicio%3A%20Men%C3%BA%20Digital%20QR%20(%2450%20USD).%20Tipo%20de%20negocio%3A%20Restaurante%20%2F%20Cafeter%C3%ADa.%20Secci%C3%B3n%3A%20Tarjetas%20de%20demos." target="_blank" rel="noopener noreferrer">
+                  Pedir versión personalizada
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Demo 2: Clinic / Services -->
+          <article class="demo-card" data-reveal>
+            <div class="demo-media">
+              <picture>
+                <source srcset="./img/demo-clinica-hero-sm.webp 540w, ./img/demo-clinica-hero.webp 960w" sizes="(max-width: 980px) 94vw, 540px" type="image/webp" />
+                <img src="./img/demo-clinica-hero.jpg" alt="Demostración interactiva de página web con agenda de citas para clínicas y consultorios" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+              <span class="demo-badge">Demo interactivo #2</span>
+            </div>
+            <div class="demo-body">
+              <div>
+                <div class="demo-category">Clínicas · Odontología · Spas · Barberías · Servicios</div>
+                <h3>Web Profesional + Agenda de Citas por WhatsApp</h3>
+                <p class="demo-summary">Ejemplo modelo: <strong>Aurelia Dental Studio</strong>. Adaptable a consultorios médicos, centros estéticos, veterinarias o talleres.</p>
+              </div>
+
+              <div class="demo-benefit">
+                <strong>Beneficio comercial:</strong> presenta tus servicios con seriedad y convierte visitas en solicitudes de cita con tratamiento, día y hora ya definidos.
+              </div>
+
+              <ul class="check-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Catálogo de tratamientos o servicios con duración, descripción clara y precio visible.</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Selector interactivo de días hábiles y franjas horarias que arma el mensaje de cita a WhatsApp.</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Sección de especialista o equipo, ubicación y código QR para recepción o tarjetas.</span>
+                </li>
+              </ul>
+
+              <div class="demo-actions">
+                <a class="btn btn--secondary" href="./demo-clinica-citas.html" target="_blank" rel="noopener noreferrer">
+                  Abrir demostración
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="btn btn--primary" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20vi%20el%20demo%20de%20Cl%C3%ADnica%20y%20quiero%20una%20versi%C3%B3n%20personalizada.%20Servicio%3A%20Web%20con%20Agenda%20de%20Citas%20(%2450%20USD).%20Tipo%20de%20negocio%3A%20Cl%C3%ADnica%20%2F%20Consultorio%20%2F%20Servicios.%20Secci%C3%B3n%3A%20Tarjetas%20de%20demos." target="_blank" rel="noopener noreferrer">
+                  Pedir versión personalizada
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section section--alt" id="comparativa">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow-label">Comparación de valor</span>
+          <h2>Una alternativa ágil frente al desarrollo tradicional</h2>
+          <p class="section-lead">No todos los negocios necesitan un sistema corporativo complejo. Nos enfocamos en lo esencial para empezar a recibir clientes rápido y con presupuesto controlado.</p>
+        </div>
+
+        <div class="compare-wrap" data-reveal>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Criterio</th>
+                <th scope="col">Desarrollo tradicional / Constructores gratuitos</th>
+                <th scope="col" class="col-highlight">EcuadorDigital Express ($50 USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inversión inicial</td>
+                <td data-label="Tradicional">Proyectos a medida suelen superar $250–$600 USD o exigir suscripciones mensuales para quitar anuncios.</td>
+                <td class="col-highlight" data-label="EcuadorDigital Express"><strong>$50 USD pago único</strong> por diseño, adaptación a tu marca y publicación inicial.</td>
+              </tr>
+              <tr>
+                <td>Tiempo de salida</td>
+                <td data-label="Tradicional">Varias semanas de reuniones y revisiones antes de tener un enlace funcional.</td>
+                <td class="col-highlight" data-label="EcuadorDigital Express"><strong>Entrega estimada en 24 horas hábiles</strong> una vez recibida tu información completa.</td>
+              </tr>
+              <tr>
+                <td>Alojamiento y anuncios</td>
+                <td data-label="Tradicional">Hosting pago anual o sitios gratuitos con banners publicitarios de terceros.</td>
+                <td class="col-highlight" data-label="EcuadorDigital Express">Publicación limpia sin anuncios en GitHub Pages con HTTPS (subdominio <code>.github.io</code> sin costo de hosting estático).</td>
+              </tr>
+              <tr>
+                <td>Experiencia móvil y contacto</td>
+                <td data-label="Tradicional">Plantillas pesadas con formularios de correo que pocos clientes revisan en Ecuador.</td>
+                <td class="col-highlight" data-label="EcuadorDigital Express">Arquitectura liviana en HTML/CSS puro con pedidos y citas enviadas directo a tu WhatsApp.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow-label">Proceso de contratación</span>
+          <h2>De tu mensaje a una página publicada en 4 pasos claros</h2>
+          <p class="section-lead">Sin reuniones innecesarias ni jerga técnica. Todo se coordina directamente por WhatsApp.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card" data-reveal>
+            <div class="step-number">01</div>
+            <h3>Eliges el formato</h3>
+            <p>Nos escribes al <strong>099 977 2205</strong> indicando tu rubro y si necesitas Menú QR, Web con Citas o Página Comercial.</p>
+          </article>
+          <article class="step-card" data-reveal>
+            <div class="step-number">02</div>
+            <h3>Envías tus datos</h3>
+            <p>Nos compartes la información de tu negocio y confirmamos el inicio (puedes empezar con 50% o pago completo).</p>
+          </article>
+          <article class="step-card" data-reveal>
+            <div class="step-number">03</div>
+            <h3>Diseño y publicación</h3>
+            <p>Adaptamos estructura, textos, catálogo, botones de WhatsApp y código QR. Plazo estimado: 24 horas hábiles desde recibir el material completo.</p>
+          </article>
+          <article class="step-card" data-reveal>
+            <div class="step-number">04</div>
+            <h3>Revisión y entrega</h3>
+            <p>Pruebas tu enlace en vivo desde tu celular. Realizamos la ronda de ajustes incluida, recibes tu QR y archivos fuente, y queda operativa.</p>
+          </article>
+        </div>
+
+        <div class="prep-box" data-reveal>
+          <div>
+            <strong>¿Qué necesitas proporcionar para empezar?</strong>
+            <p>Nombre comercial, logo (si ya tienes), lista de productos o servicios con precios, número de WhatsApp receptor, horarios, dirección/ciudad y fotos reales si deseas incluirlas.</p>
+          </div>
+          <a class="btn btn--secondary btn--sm" href="#precios">Ver qué incluye y qué no</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & COMMERCIAL TRUST + QUOTE CONFIGURATOR -->
+    <section class="section section--alt" id="precios">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow-label">Precio y alcance transparente</span>
+          <h2>$50 USD pago único — Todo claro desde el inicio</h2>
+          <p class="section-lead">Explicamos exactamente qué cubre el servicio, qué queda fuera del alcance base y cuáles son los costos opcionales si decides ampliar después.</p>
+        </div>
+
+        <div class="pricing-layout">
+          <!-- Scope & Pricing Details -->
+          <div class="pricing-main" data-reveal>
+            <div class="pricing-top">
+              <div>
+                <span class="eyebrow-label" style="margin-bottom:6px;">Servicio principal para negocios</span>
+                <h3>Página Web Comercial + Menú QR o Citas WhatsApp</h3>
+              </div>
+              <div class="price-figure">
+                <strong>$50</strong>
+                <span>USD · pago único</span>
+              </div>
+            </div>
+
+            <div class="scope-grid">
+              <div class="scope-col">
+                <h4><span class="scope-pill scope-pill--yes">Incluye</span> Qué recibes por $50</h4>
+                <ul class="check-list">
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Diseño y maquetación de 1 página comercial responsive adaptada a tu marca y rubro.</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Menú QR interactivo con carrito o agenda de citas/cotizaciones conectada a tu WhatsApp.</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Código QR en alta calidad listo para imprimir en mesas, mostrador o tarjetas.</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Publicación inicial con HTTPS en GitHub Pages (subdominio <code>.github.io</code> sin pago de hosting estático mientras se mantenga bajo las condiciones vigentes de la plataforma).</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>1 ronda de ajustes sobre textos, precios o colores tras la entrega, más copia de tus archivos fuente.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="scope-col">
+                <h4><span class="scope-pill scope-pill--no">No incluye / Opcional</span> Costos aparte</h4>
+                <ul class="check-list check-list--muted">
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span><strong>Dominio propio (<code>.com</code> / <code>.ec</code>):</strong> es opcional; si deseas uno, lo compras directo a tu nombre (~$12–$35 USD/año en tu registrador) y te orientamos para conectarlo.</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span><strong>Cambios o mantenimiento futuro:</strong> tras la ronda de ajustes incluida, actualizaciones posteriores se cotizan puntualmente según alcance o puedes editar los archivos por tu cuenta.</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span><strong>Cobros integrados en web o backend:</strong> los pedidos y citas llegan a WhatsApp; no incluye pasarela bancaria en línea, bases de datos ni panel autoadministrable.</span>
+                  </li>
+                  <li>
+                    <svg class="check-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span><strong>Sesión fotográfica presencial:</strong> utilizamos tus fotos reales o recursos visuales acordados previamente.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="payment-notes">
+              <div><strong>Modalidad de pago en Ecuador:</strong> puedes iniciar con el 50% ($25 USD) y cancelar el saldo ($25 USD) al aprobar tu enlace publicado, o realizar el pago único de $50 USD.</div>
+              <div class="payment-methods" aria-label="Medios de pago aceptados">
+                <span class="pay-tag">DeUna</span>
+                <span class="pay-tag">Transferencia bancaria Ecuador</span>
+                <span class="pay-tag">PayPhone</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive WhatsApp Quote Configurator -->
+          <aside class="quote-card" aria-labelledby="quote-title" data-reveal>
+            <h3 id="quote-title">Arma tu consulta por WhatsApp</h3>
+            <p>Selecciona tu servicio y rubro para enviarnos un mensaje claro directo al <strong>099 977 2205</strong>.</p>
+
+            <div class="form-group">
+              <label for="q-service">¿Qué servicio necesitas?</label>
+              <select id="q-service" class="form-control">
+                <option value="Menú Digital QR con pedidos WhatsApp">Menú Digital QR con pedidos WhatsApp</option>
+                <option value="Web Profesional con Agenda de Citas">Web Profesional con Agenda de Citas</option>
+                <option value="Página Web Comercial + Catálogo WhatsApp">Página Web Comercial + Catálogo WhatsApp</option>
+                <option value="Renovación de página actual sin anuncios">Renovación de página actual (Webnode / Wix / Amawebs)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="q-biztype">Tipo de negocio</label>
+              <select id="q-biztype" class="form-control">
+                <option value="Restaurante / Cafetería / Comida">Restaurante / Cafetería / Comida</option>
+                <option value="Clínica / Consultorio Médico u Odontológico">Clínica / Consultorio Médico u Odontológico</option>
+                <option value="Spa / Estética / Barbería / Veterinaria">Spa / Estética / Barbería / Veterinaria</option>
+                <option value="Hotel / Hostería / Turismo">Hotel / Hostería / Turismo</option>
+                <option value="Taller / Comercio / Servicios Profesionales">Taller / Comercio / Servicios Profesionales</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="q-bizname">Nombre de tu negocio (opcional)</label>
+              <input id="q-bizname" type="text" class="form-control" placeholder="Ej. Parrilla El Roble o Clínica Dental Sur" autocomplete="organization" />
+            </div>
+
+            <div class="form-group">
+              <label for="q-city">Ciudad (opcional)</label>
+              <input id="q-city" type="text" class="form-control" placeholder="Ej. Quito, Guayaquil, Cuenca..." autocomplete="address-level2" />
+            </div>
+
+            <div class="wa-preview" aria-live="polite">
+              <span>Vista previa del mensaje</span>
+              <div id="q-preview-text">Hola EcuadorDigital Express, quiero solicitar información para mi negocio.</div>
+            </div>
+
+            <a id="q-wa-cta" class="btn btn--primary btn--full" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20quiero%20solicitar%20informaci%C3%B3n%20para%20mi%20negocio.%20Servicio%20de%20inter%C3%A9s%3A%20Men%C3%BA%20Digital%20QR%20con%20pedidos%20WhatsApp%20(%2450%20USD).%20Tipo%20de%20negocio%3A%20Restaurante%20%2F%20Cafeter%C3%ADa%20%2F%20Comida.%20Secci%C3%B3n%3A%20Configurador%20de%20cotizaci%C3%B3n." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.56 7.47L3 20.5l1.56-5.2A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Enviar consulta por WhatsApp
+            </a>
+            <p class="quote-footnote">Atención directa al 099 977 2205 · Sin compromiso hasta confirmar el inicio.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow-label">Preguntas frecuentes</span>
+          <h2>Respuestas claras antes de contratar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Cómo funciona el alojamiento gratuito y qué pasa si quiero dominio .com o .ec?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Publicamos tu sitio estático en GitHub Pages con certificado HTTPS incluido y enlace bajo subdominio <code>.github.io</code>, por lo que nosotros no te cobramos hosting mensual (sujeto a los términos vigentes del servicio gratuito de GitHub Pages). Si prefieres un dominio propio como <code>tunegocio.com</code> o <code>.ec</code>, puedes comprarlo directamente a tu nombre en el registrador de tu elección y conectarlo a tu página.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿El plazo de 24 horas aplica desde que escribo o desde que envío el material?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer">
+              El tiempo estimado de 24 horas hábiles comienza una vez que confirmas el inicio y nos envías la información completa de tu negocio (nombre, lista de productos o servicios con precios, horarios, ubicación, WhatsApp y fotos si deseas incluirlas). Si tu carta o catálogo es muy extenso, te confirmamos el plazo exacto antes de iniciar.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo realizo el pago y qué ocurre después de contratar?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Puedes pagar mediante DeUna, transferencia bancaria local en Ecuador o PayPhone. Para mayor tranquilidad, puedes abonar el 50% ($25 USD) al iniciar y completar el 50% restante ($25 USD) cuando revises tu página publicada funcionando en tu celular. Tras la aprobación, aplicamos la ronda de ajustes incluida y te entregamos tu enlace activo, código QR imprimible y archivos fuente.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué pasa si más adelante quiero cambiar precios, platos o servicios?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Tu servicio incluye 1 ronda de ajustes tras la entrega inicial para dejar todo listo. Para modificaciones posteriores en meses siguientes, puedes solicitarnos una actualización puntual (cotizada según el cambio, sin contratos mensuales obligatorios) o editar los archivos fuente por tu cuenta ya que te entregamos una copia.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Ya tengo una página antigua en Webnode, Wix o Amawebs, ¿pueden modernizarla?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Sí. Tomamos la información vigente de tu página actual y construimos una versión nueva, rápida en teléfonos Android y iOS, sin anuncios externos y con botones directos a tu WhatsApp.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION BAND -->
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div class="cta-band-copy">
+            <h2>Pon tu negocio en línea con una presentación profesional</h2>
+            <p>Escríbenos por WhatsApp, cuéntanos a qué se dedica tu negocio y te orientamos sobre el mejor formato para tus clientes.</p>
+          </div>
+          <div class="cta-band-actions">
+            <a class="btn btn--primary" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20quiero%20contratar%20la%20p%C3%A1gina%20web%20comercial%20de%20%2450%20USD.%20Tipo%20de%20negocio%3A%20Por%20definir.%20Secci%C3%B3n%3A%20Cierre%20comercial." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 0 1-12.56 7.47L3 20.5l1.56-5.2A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Escribir al 099 977 2205
+            </a>
+            <a class="btn btn--ghost-light" href="#demos">Volver a los demos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <img class="price-img" src="./img/promo-kit-sri.jpg" alt="Kit Excel SRI Ecuador 2026-2027" />
-          <h3>Kit Excel SRI Ecuador 2026–2027</h3>
-          <div class="price-val">
-            <strong>$10</strong>
-            <s>$25</s>
-            <span>USD entrega inmediata</span>
-          </div>
-          <ul class="demo-feats" style="margin-bottom:20px;">
-            <li>Actualizado con tabla oficial IR 2027 (fracción básica $12,452)</li>
-            <li>Simulador Proyección SRI-GP 2027 y retención mensual</li>
-            <li>Anexo 2026 (vence febrero 2027) con calendario por 9no dígito</li>
-            <li>Registro de 200 facturas por los 6 rubros oficiales SRI</li>
-            <li>Funciona en Excel y Google Sheets + Guía Rápida incluida</li>
-          </ul>
+          <a class="brand" href="#inicio" style="margin-bottom:8px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 7h14M5 12h10M5 17h14" stroke="#ECFDF5" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="19" cy="12" r="2" fill="#34D399"/>
+              </svg>
+            </span>
+            <span>Ecuador<span class="brand-accent">Digital</span> Express</span>
+          </a>
+          <p>Páginas web comerciales, menús QR y agendas WhatsApp para negocios en todo el Ecuador.</p>
         </div>
-        <a class="btn btn-outline" style="width:100%;" href="https://wa.me/593999772205?text=Hola!%20Quiero%20comprar%20el%20Kit%20Excel%20SRI%202026-2027%20(%2410)" target="_blank">📥 Comprar Kit SRI por WhatsApp ($10)</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- FAQ -->
-  <section class="section" id="faq">
-    <div class="sec-head">
-      <h2>Preguntas Frecuentes</h2>
-    </div>
-    <div class="faq-grid">
-      <div class="faq-item">
-        <h4>¿De verdad no pago mensualidades?</h4>
-        <p>Correcto. Publicamos tu página en infraestructura global gratuita con certificado de seguridad HTTPS, por lo que no pagas hosting mensual.</p>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="./demo-restaurante-qr.html" target="_blank" rel="noopener noreferrer">Demo Restaurante QR</a>
+          <a href="./demo-clinica-citas.html" target="_blank" rel="noopener noreferrer">Demo Clínica y Citas</a>
+          <a href="#precios">Precio y alcance</a>
+          <a href="#faq">Preguntas frecuentes</a>
+          <a href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20las%20p%C3%A1ginas%20web%20comerciales%20(%2450%20USD).%20Secci%C3%B3n%3A%20Pie%20de%20p%C3%A1gina." target="_blank" rel="noopener noreferrer">WhatsApp 099 977 2205</a>
+        </nav>
       </div>
-      <div class="faq-item">
-        <h4>¿Cómo realizo el pago en Ecuador?</h4>
-        <p>Aceptamos DeUna (sin comisión), transferencia bancaria (Banco Pichincha, Guayaquil, Produbanco) y tarjeta de crédito/débito vía PayPhone.</p>
-      </div>
-      <div class="faq-item">
-        <h4>¿Puedo ver un avance antes de pagar el total?</h4>
-        <p>Sí. Puedes iniciar con el 50% ($25) y pagar el saldo al recibir tu enlace en vivo funcionando, o pagar el total de $50 para entrega prioritaria.</p>
-      </div>
-      <div class="faq-item">
-        <h4>¿Qué pasa si luego quiero cambiar un precio?</h4>
-        <p>El archivo es tuyo. Además, incluimos 1 ronda de ajustes gratis tras la entrega y actualizaciones rápidas futuras cuando necesites.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- PAYMENT CTA -->
-  <section class="section">
-    <div class="pay-strip">
-      <h2>¿Listo para tener la web de tu negocio mañana mismo?</h2>
-      <p style="color:var(--muted);margin-top:8px;">Escríbenos ahora por WhatsApp y te mostramos cómo quedaría para tu marca.</p>
-      <div class="pay-chips">
-        <span class="chip">⚡ DeUna (0% comisión)</span>
-        <span class="chip">🏦 Transferencia Bancaria Ecuador</span>
-        <span class="chip">💳 Tarjeta vía PayPhone</span>
+      <div class="footer-bottom">
+        <span>© 2026–2027 EcuadorDigital Express · Atención en todo Ecuador</span>
+        <span>Recurso independiente para personas naturales: <a class="footer-secondary-link" href="./kit-sri.html">Kit Excel SRI 2026–2027</a></span>
       </div>
-      <a class="btn btn-primary" href="https://wa.me/593999772205?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20la%20web%20de%20mi%20negocio" target="_blank">📲 Escribir al WhatsApp 099 977 2205</a>
     </div>
-  </section>
-
-  <footer>
-    © 2026–2027 EcuadorDigital Express • Quito, Guayaquil, Cuenca y todo el Ecuador • WhatsApp directo: <a href="https://wa.me/593999772205" style="color:var(--accent-bright);font-weight:700;">099 977 2205</a>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/593999772205?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20la%20Web%20%2B%20QR%20de%20%2450" target="_blank">💬 WhatsApp 099 977 2205</a>
+  <!-- FLOATING WHATSAPP CTA -->
+  <a class="wa-fab" href="https://wa.me/593999772205?text=Hola%20EcuadorDigital%20Express%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20p%C3%A1gina%20web%20comercial%20de%20%2450%20USD.%20Tipo%20de%20negocio%3A%20Por%20definir.%20Secci%C3%B3n%3A%20Bot%C3%B3n%20flotante%20WhatsApp." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp al 099 977 2205">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.56 7.47L3 20.5l1.56-5.2A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>WhatsApp 099 977 2205</span>
+  </a>
+
+  <script src="./assets/app.js" defer></script>
 </body>
 </html>
