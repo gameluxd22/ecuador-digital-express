@@ -299,34 +299,74 @@
       </div>
     </div>
 
-    <div class="phone-stage">
-      <div class="phone">
+    <div class="phone-stage" style="flex-direction:column;align-items:center;gap:14px;">
+      <div style="display:flex;gap:8px;background:rgba(255,255,255,0.05);padding:5px;border-radius:999px;border:1px solid var(--border);">
+        <button type="button" id="sw-rest" onclick="switchPhone('rest')" style="background:var(--accent);color:#032217;border:none;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;">Restaurante QR</button>
+        <button type="button" id="sw-clin" onclick="switchPhone('clin')" style="background:transparent;color:var(--muted);border:none;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;">Clínica / Spa</button>
+      </div>
+      <div class="phone" id="phone-rest">
         <div class="phone-notch"></div>
+        <img src="./img/demo-rest-hero.jpg" alt="Vista Restaurante" style="width:100%;height:135px;object-fit:cover;display:block;" />
         <div class="phone-body">
-          <div class="ph-head">
-            <small>Menú Digital QR • En Vivo</small>
-            <h4>🍔 Tu Negocio Aquí</h4>
+          <div style="margin-bottom:10px;">
+            <small style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#f3c16e;font-weight:800;">Menú Digital QR • En Vivo</small>
+            <h4 style="font-size:16px;margin-top:2px;">La Brasa & Café</h4>
           </div>
           <div class="ph-item">
-            <div><b>Combo Parrillero</b><span>Carne 250g + papas + bebida</span></div>
+            <div><b>Lomo Fino al Carbón</b><span>Término a elección + chimichurri</span></div>
+            <div class="ph-price">$13.90</div>
+          </div>
+          <div class="ph-item">
+            <div><b>Doble Smash Bacon</b><span>Cheddar + tocino + papas</span></div>
             <div class="ph-price">$8.50</div>
           </div>
           <div class="ph-item">
-            <div><b>Burger Artesanal</b><span>Doble cheddar + tocino</span></div>
-            <div class="ph-price">$6.50</div>
+            <div><b>Costillas BBQ 6h</b><span>Glaseadas + papas rústicas</span></div>
+            <div class="ph-price">$11.90</div>
           </div>
-          <div class="ph-item">
-            <div><b>Limonada Natural</b><span>16 oz recién exprimida</span></div>
-            <div class="ph-price">$2.25</div>
-          </div>
-          <a class="ph-wa" href="./demo-restaurante-qr.html" target="_blank">📲 Probar Carrito WhatsApp →</a>
+          <a class="ph-wa" href="./demo-restaurante-qr.html" target="_blank">Abrir Demo Restaurante →</a>
         </div>
       </div>
-      <div class="float-badge">
-        <strong>$50 pago único</strong>
-        Sin pagos mensuales
+      <div class="phone" id="phone-clin" style="display:none;background:#f8faf9;color:#0f172a;border-color:#cbd5e1;">
+        <div class="phone-notch" style="background:#cbd5e1;"></div>
+        <img src="./img/demo-clinica-hero.jpg" alt="Vista Clínica" style="width:100%;height:135px;object-fit:cover;display:block;" />
+        <div class="phone-body">
+          <div style="margin-bottom:10px;">
+            <small style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#0d6e66;font-weight:800;">Agenda Digital • En Vivo</small>
+            <h4 style="font-size:16px;margin-top:2px;color:#0f172a;">Aurelia Dental Studio</h4>
+          </div>
+          <div class="ph-item" style="background:#fff;border-color:#e2e8f0;">
+            <div><b style="color:#0f172a;">Profilaxis + 3D</b><span style="color:#64748b;">40 min · Diagnóstico</span></div>
+            <div class="ph-price" style="color:#0d6e66;">$25</div>
+          </div>
+          <div class="ph-item" style="background:#fff;border-color:#e2e8f0;">
+            <div><b style="color:#0f172a;">Blanqueamiento LED</b><span style="color:#64748b;">50 min · 1 sesión</span></div>
+            <div class="ph-price" style="color:#0d6e66;">$65</div>
+          </div>
+          <div class="ph-item" style="background:#fff;border-color:#e2e8f0;">
+            <div><b style="color:#0f172a;">Próximo turno hoy</b><span style="color:#64748b;">09:30 · 15:00 · 16:30</span></div>
+            <div class="ph-price" style="color:#16a34a;">Libre</div>
+          </div>
+          <a class="ph-wa" style="background:#0d6e66;color:#fff;" href="./demo-clinica-citas.html" target="_blank">Abrir Demo Clínica →</a>
+        </div>
+      </div>
+      <div class="float-badge" style="position:static;">
+        <strong>$50 pago único · Entrega 24h</strong>
+        Sin mensualidades · Adaptable a cualquier negocio
       </div>
     </div>
+    <script>
+      function switchPhone(mode) {
+        const isRest = mode === 'rest';
+        document.getElementById('phone-rest').style.display = isRest ? 'block' : 'none';
+        document.getElementById('phone-clin').style.display = isRest ? 'none' : 'block';
+        const b1 = document.getElementById('sw-rest'), b2 = document.getElementById('sw-clin');
+        b1.style.background = isRest ? 'var(--accent)' : 'transparent';
+        b1.style.color = isRest ? '#032217' : 'var(--muted)';
+        b2.style.background = isRest ? 'transparent' : '#06b6d4';
+        b2.style.color = isRest ? 'var(--muted)' : '#042f2e';
+      }
+    </script>
   </section>
 
   <!-- COMPARISON -->

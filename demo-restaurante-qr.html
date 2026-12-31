@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Brasa & Café — Parrilla Artesanal & Menú Digital</title>
+  <title>La Brasa & Café — Parrilla Artesanal, Carta Digital & Reservas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0a09;
-      --surface: #171412;
-      --surface-2: #211d1a;
+      --bg: #0b0908;
+      --surface: #151210;
+      --surface-2: #1f1b18;
       --border: rgba(245, 235, 220, 0.11);
+      --border-gold: rgba(229, 160, 59, 0.42);
       --gold: #e5a03b;
-      --gold-soft: rgba(229, 160, 59, 0.16);
+      --gold-light: #f3c16e;
+      --gold-soft: rgba(229, 160, 59, 0.14);
       --cream: #faf7f2;
       --muted: #a8a29e;
       --wa: #25d366;
@@ -26,330 +28,541 @@
       background: var(--bg);
       color: var(--cream);
       line-height: 1.55;
-      padding-bottom: 112px;
+      padding-bottom: 110px;
+      -webkit-font-smoothing: antialiased;
     }
-    h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; }
-    h3, h4, .ui { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: -0.015em; }
+    h3, h4, .ui { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
     a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
 
-    /* Subtle Demo Strip */
+    /* Top Demo Notice */
     .demo-ribbon {
-      background: #14110f; border-bottom: 1px solid var(--border);
-      padding: 8px 18px; font-size: 12px; color: var(--muted);
+      background: #120f0d; border-bottom: 1px solid var(--border);
+      padding: 8px 20px; font-size: 12px; color: var(--muted);
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .demo-ribbon strong { color: var(--gold); }
-    .demo-ribbon .cta-mini {
-      background: var(--gold); color: #1c1206; padding: 4px 12px; border-radius: 999px;
-      font-weight: 800; font-size: 11.5px;
+    .demo-ribbon strong { color: var(--gold-light); }
+    .demo-links { display: flex; gap: 12px; align-items: center; }
+    .cta-mini {
+      background: var(--gold); color: #1c1206; padding: 5px 13px; border-radius: 999px;
+      font-weight: 800; font-size: 11.5px; transition: opacity .15s;
     }
+    .cta-mini:hover { opacity: .9; }
 
-    /* Full-bleed Photographic Hero */
+    /* Floating Glass Navbar */
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 35;
+      background: rgba(11, 9, 8, 0.84); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 13px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+    }
+    .brand-emblem {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #b45309);
+      display: grid; place-items: center; color: #1c1206; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 14px;
+    }
+    .nav-links { display: flex; gap: 26px; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04); color: var(--cream); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; transition: all .15s;
+    }
+    .btn-ghost:hover { border-color: var(--border-gold); color: var(--gold-light); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #d97706); color: #1c1206;
+      border: none; padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: transform .15s;
+    }
+    .btn-gold:hover { transform: translateY(-1px); }
+
+    /* Cinematic Hero */
     .hero {
-      position: relative; min-height: 460px; display: flex; align-items: flex-end;
+      position: relative; min-height: 540px; display: flex; align-items: flex-end;
       background: url('./img/demo-rest-hero.jpg') center/cover no-repeat;
       border-bottom: 1px solid var(--border);
     }
     .hero::before {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(12,10,9,0.28) 0%, rgba(12,10,9,0.68) 55%, rgba(12,10,9,0.98) 100%);
+      background: linear-gradient(180deg, rgba(11,9,8,0.22) 0%, rgba(11,9,8,0.62) 52%, rgba(11,9,8,0.98) 100%);
     }
-    .hero-top {
-      position: absolute; top: 0; left: 0; right: 0; z-index: 5;
-      max-width: 1060px; margin: 0 auto; padding: 18px 20px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .brand-mark {
-      display: flex; align-items: center; gap: 10px;
-      background: rgba(12,10,9,0.65); backdrop-filter: blur(10px);
-      border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px;
-      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px;
-    }
-    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
-    .qr-btn {
-      background: rgba(12,10,9,0.72); backdrop-filter: blur(10px);
-      color: var(--cream); border: 1px solid rgba(229,160,59,0.45);
-      padding: 9px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .qr-btn:hover { background: var(--gold); color: #1c1206; }
-
     .hero-inner {
-      position: relative; z-index: 2; max-width: 1060px; width: 100%;
-      margin: 0 auto; padding: 90px 20px 34px;
+      position: relative; z-index: 2; max-width: 1120px; width: 100%;
+      margin: 0 auto; padding: 110px 20px 44px;
     }
-    .status-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .status-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(12,10,9,0.75); backdrop-filter: blur(8px);
-      border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(11,9,8,0.74); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); padding: 6px 13px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; color: #e7e5e4;
     }
-    .pill.open { border-color: rgba(37,211,102,0.45); color: #86efac; }
-    .pill.rate { border-color: rgba(229,160,59,0.45); color: #fde68a; }
-    .hero h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.05; margin-bottom: 10px; }
-    .hero p { color: #d6d3d1; max-width: 560px; font-size: 15.5px; margin-bottom: 20px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+    }
+    .hero h1 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.04; max-width: 720px; margin-bottom: 14px; }
+    .hero h1 em { color: var(--gold-light); font-style: italic; font-weight: 600; }
+    .hero p { color: #d6d3d1; max-width: 560px; font-size: 16px; margin-bottom: 26px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; color: var(--muted);
+      padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Sticky Filter & Search Bar */
+    /* Chef Signature Split Banner */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .chef-card {
+      margin-top: 38px; background: linear-gradient(135deg, #1b1613, #13100e);
+      border: 1px solid var(--border-gold); border-radius: 24px; overflow: hidden;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: stretch;
+    }
+    .chef-photo { width: 100%; height: 100%; min-height: 290px; object-fit: cover; display: block; }
+    .chef-body { padding: 34px 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .eyebrow {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .chef-body h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.12; }
+    .chef-body p { color: var(--muted); font-size: 14.5px; }
+    .chef-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; flex-wrap: wrap; }
+    .chef-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; color: var(--gold-light); }
+
+    /* Menu Filter Bar */
+    .menu-section { padding-top: 52px; }
     .controls-bar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(12,10,9,0.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 61px; z-index: 25;
+      background: rgba(11, 9, 8, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
     }
     .controls-inner {
-      max-width: 1060px; margin: 0 auto; padding: 12px 20px;
+      max-width: 1120px; margin: 0 auto; padding: 13px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .tabs { display: flex; gap: 8px; overflow-x: auto; }
     .tab {
       background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
-      transition: all .15s;
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all .15s;
     }
+    .tab:hover { color: var(--cream); border-color: rgba(255,255,255,0.22); }
     .tab.active { background: var(--gold); color: #1c1206; border-color: var(--gold); font-weight: 800; }
+    .search-box { position: relative; width: 260px; max-width: 100%; }
+    .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
     .search {
-      background: var(--surface); border: 1px solid var(--border); color: var(--cream);
-      padding: 9px 14px; border-radius: 999px; font-size: 13px; width: 240px; outline: none;
+      width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--cream);
+      padding: 9px 14px 9px 36px; border-radius: 999px; font-size: 13px; outline: none;
     }
     .search:focus { border-color: var(--gold); }
 
-    /* Menu Grid */
-    .main { max-width: 1060px; margin: 0 auto; padding: 30px 20px; }
-    .sec-title {
-      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px;
-    }
-    .sec-title h2 { font-size: 26px; }
-    .sec-title span { font-size: 13px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    /* Dish Grid */
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 30px; }
+    .sec-head span { font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, border-color .18s;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: rgba(229,160,59,0.45); }
-    .card-img-wrap { position: relative; height: 200px; overflow: hidden; background: #1c1917; }
-    .card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
-    .card:hover .card-img { transform: scale(1.04); }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-gold); box-shadow: 0 20px 44px rgba(0,0,0,0.45); }
+    .card-img-wrap { position: relative; height: 220px; overflow: hidden; background: #1c1917; cursor: pointer; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+    .card:hover .card-img { transform: scale(1.05); }
     .card-tag {
       position: absolute; top: 12px; left: 12px;
-      background: rgba(12,10,9,0.82); backdrop-filter: blur(8px);
-      color: var(--gold); border: 1px solid rgba(229,160,59,0.4);
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(11,9,8,0.82); backdrop-filter: blur(8px);
+      color: var(--gold-light); border: 1px solid rgba(229,160,59,0.4);
+      padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 14px; }
-    .card-body h3 { font-size: 17px; margin-bottom: 5px; }
-    .card-body p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
-    .price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; color: var(--gold); }
-    .qty-box { display: flex; align-items: center; gap: 8px; }
-    .btn-add {
-      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(229,160,59,0.45);
-      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    .prep-tag {
+      position: absolute; bottom: 12px; right: 12px;
+      background: rgba(11,9,8,0.82); backdrop-filter: blur(8px);
+      color: #e7e5e4; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
     }
-    .btn-add:hover { background: var(--gold); color: #1c1206; }
-    .btn-step {
-      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--cream); font-size: 17px; font-weight: 700; cursor: pointer;
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 16px; }
+    .card-body h3 { font-size: 17.5px; margin-bottom: 6px; }
+    .card-body p { font-size: 13.5px; color: var(--muted); line-height: 1.48; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: var(--gold-light); }
+    .btn-config {
+      background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold);
+      padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all .15s;
     }
-    .btn-step.plus { background: var(--gold); color: #1c1206; border-color: var(--gold); }
-    .qty-num { min-width: 22px; text-align: center; font-weight: 800; font-size: 14px; }
+    .btn-config:hover { background: var(--gold); color: #1c1206; }
 
-    /* Info Strip */
-    .info-grid {
-      margin-top: 42px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;
+    /* Ambiance & Table Reservation Section */
+    .ambiance-section { margin-top: 64px; }
+    .ambiance-grid {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr;
     }
-    .info-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    .ambiance-img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; display: block; }
+    .reserve-box { padding: 34px 30px; display: flex; flex-direction: column; justify-content: center; }
+    .reserve-box h2 { font-size: 30px; margin: 8px 0 8px; }
+    .reserve-box p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .input, select {
+      width: 100%; padding: 11px 13px; margin-bottom: 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--cream); font-size: 13.5px; outline: none;
     }
-    .info-card small { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
-    .info-card h4 { font-size: 15px; margin: 6px 0 4px; }
-    .info-card p { font-size: 13px; color: var(--muted); }
+    .input:focus, select:focus { border-color: var(--gold); }
+
+    /* Pillars / Experience */
+    .pillars {
+      margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;
+    }
+    .pillar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .pillar-icon {
+      width: 38px; height: 38px; border-radius: 11px; background: var(--gold-soft);
+      color: var(--gold-light); display: grid; place-items: center; margin-bottom: 12px;
+    }
+    .pillar h4 { font-size: 15px; margin-bottom: 5px; }
+    .pillar p { font-size: 13px; color: var(--muted); }
 
     /* Floating Cart Bar */
     .cart-bar {
       position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 30; pointer-events: none;
     }
     .cart-inner {
-      pointer-events: auto; max-width: 760px; margin: 0 auto;
-      background: rgba(23, 20, 18, 0.96); backdrop-filter: blur(16px);
-      border: 1px solid rgba(229,160,59,0.45); border-radius: 18px;
-      padding: 12px 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      pointer-events: auto; max-width: 780px; margin: 0 auto;
+      background: rgba(21, 18, 16, 0.96); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold); border-radius: 18px;
+      padding: 12px 18px; box-shadow: 0 22px 54px rgba(0,0,0,0.72);
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .cart-meta span { display: block; font-size: 12px; color: var(--muted); }
-    .cart-meta strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; color: var(--gold); }
+    .cart-meta strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; color: var(--gold-light); }
     .btn-wa {
       background: var(--wa); color: #052e16; border: none; border-radius: 12px;
       padding: 12px 20px; font-size: 14px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; gap: 8px; transition: filter .15s;
     }
-    .btn-wa:disabled { opacity: .38; cursor: not-allowed; }
+    .btn-wa:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-wa:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 76px; right: 20px; z-index: 70;
+      background: #14532d; color: #dcfce7; border: 1px solid #22c55e;
+      padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      opacity: 0; transform: translateY(-10px); pointer-events: none; transition: all .22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     /* Modals */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(6px);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px);
       z-index: 60; align-items: center; justify-content: center; padding: 16px;
     }
     .modal {
       background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      max-width: 450px; width: 100%; padding: 24px;
+      max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;
     }
-    .modal h2 { font-size: 22px; margin-bottom: 10px; }
-    .summary {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; font-size: 13px; color: #e7e5e4; margin-bottom: 14px; white-space: pre-line;
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-x { background: transparent; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+    .mod-group { margin: 14px 0; }
+    .mod-group label.grp-lbl { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-light); margin-bottom: 8px; }
+    .opt-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 13px; margin-bottom: 7px; font-size: 13.5px; cursor: pointer;
     }
-    .modal input, .modal select {
-      width: 100%; padding: 11px 13px; margin-bottom: 10px; border-radius: 11px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--cream); font-size: 14px;
+    .opt-row input { width: auto; margin: 0 10px 0 0; accent-color: var(--gold); }
+    .cart-line {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
     }
-    .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
-    .btn-sec {
-      flex: 1; padding: 11px; border-radius: 12px; border: 1px solid var(--border);
-      background: transparent; color: var(--cream); font-weight: 600; cursor: pointer;
-    }
+    .cart-line small { display: block; color: var(--muted); font-size: 11.5px; }
+    .rm-btn { background: transparent; border: none; color: #f87171; font-size: 12px; cursor: pointer; font-weight: 700; }
     .qr-box { background: #fff; padding: 14px; border-radius: 16px; display: inline-block; margin: 14px 0; }
-    @media (max-width: 640px) {
-      .search { width: 100%; }
-      .hero { min-height: 410px; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .chef-card, .ambiance-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+      .controls-bar { top: 59px; }
     }
   </style>
 </head>
 <body>
+  <div class="toast" id="toast">✓ Agregado a tu pedido</div>
+
   <div class="demo-ribbon">
-    <span><strong>DEMO INTERACTIVA</strong> · Diseño gastronómico de EcuadorDigital Express ($50 pago único, entrega 24h)</span>
-    <div style="display:flex;gap:10px;align-items:center;">
+    <span><strong>MUESTRA REAL INTERACTIVA</strong> · Así lucirá la web y menú QR de tu restaurante ($50 pago único, entrega 24h)</span>
+    <div class="demo-links">
       <a href="./index.html" style="text-decoration:underline;">Ver todas las ofertas</a>
-      <a class="cta-mini" href="https://wa.me/593999772205?text=Hola!%20Vi%20la%20demo%20de%20restaurante%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio%20(%2450)" target="_blank">Quiero una igual ($50)</a>
+      <a class="cta-mini" href="https://wa.me/593999772205?text=Hola!%20Vi%20la%20muestra%20de%20restaurante%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio%20(%2450)" target="_blank">Quiero una igual ($50)</a>
     </div>
   </div>
 
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <div class="brand-emblem">LB</div>
+        La Brasa & Café
+      </a>
+      <div class="nav-links">
+        <a href="#carta">La Carta</a>
+        <a href="#reservar">El Local & Reservas</a>
+        <a href="#experiencia">Información</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="openQR()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+          QR Mesa
+        </button>
+        <a class="btn-gold" href="#reservar">Reservar Mesa</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-top">
-      <div class="brand-mark"><span class="brand-dot"></span> La Brasa & Café</div>
-      <button class="qr-btn" onclick="openQR()">📱 Código QR de Mesa</button>
-    </div>
     <div class="hero-inner">
       <div class="status-row">
-        <span class="pill open">● Abierto Hoy · 12:00 – 23:00</span>
-        <span class="pill rate">★ 4.9 (340+ reseñas)</span>
-        <span class="pill">🛵 Delivery & Retiro</span>
+        <span class="pill"><span class="pulse"></span> Abierto Hoy · 12:00 – 23:00</span>
+        <span class="pill">Pedidos sin comisiones de apps</span>
+        <span class="pill">Mesa · Retiro · Delivery</span>
       </div>
-      <h1>Fuego lento, cortes madurados y café de especialidad.</h1>
-      <p>Explora nuestra carta digital, arma tu pedido en segundos y envíalo directo a nuestra cocina por WhatsApp sin comisiones de apps.</p>
+      <h1>Fuego lento, <em>cortes madurados</em> y café de altura.</h1>
+      <p>Personaliza tu término, agrega extras y envía tu pedido directo a nuestra cocina por WhatsApp en menos de 30 segundos.</p>
+      <div class="hero-ctas">
+        <a class="btn-gold" style="padding:13px 22px;font-size:14.5px;" href="#carta">Explorar la Carta Digital →</a>
+        <a class="btn-ghost" style="padding:13px 20px;font-size:14px;" href="#reservar">Reservar una Mesa</a>
+      </div>
       <div class="hero-meta">
-        <span>📍 Av. República del Salvador & Portugal, Quito</span>
-        <span>💳 DeUna · Transferencia · Tarjeta · Efectivo</span>
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Av. República del Salvador & Portugal, Quito
+        </span>
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          DeUna · Transferencia · PayPhone · Efectivo
+        </span>
       </div>
     </div>
   </section>
 
-  <div class="controls-bar">
-    <div class="controls-inner">
-      <div class="tabs">
-        <button class="tab active" onclick="filterCat('todos', this)">Toda la Carta</button>
-        <button class="tab" onclick="filterCat('parrilla', this)">Cortes a la Brasa</button>
-        <button class="tab" onclick="filterCat('burgers', this)">Smash Burgers</button>
-        <button class="tab" onclick="filterCat('bebidas', this)">Bebidas & Café</button>
-      </div>
-      <input class="search" type="search" id="search" placeholder="🔍 Buscar plato o bebida..." oninput="render()" />
-    </div>
-  </div>
-
-  <main class="main">
-    <div class="sec-title">
-      <h2>Nuestra Carta</h2>
-      <span id="item-counter">6 especialidades disponibles</span>
-    </div>
-    <div class="grid" id="menu-grid"></div>
-
-    <section class="info-grid">
-      <div class="info-card">
-        <small>Horarios</small>
-        <h4>Atención todos los días</h4>
-        <p>Lun–Jue 12:00 a 22:00 · Vie–Dom 12:00 a 23:30</p>
-      </div>
-      <div class="info-card">
-        <small>Ubicación</small>
-        <h4>Parqueadero privado gratis</h4>
-        <p>Sector La Carolina / Cumbayá · Envíos en 30 min</p>
-      </div>
-      <div class="info-card">
-        <small>Métodos de Pago</small>
-        <h4>Sin recargos ocultos</h4>
-        <p>Aceptamos DeUna, transferencia bancaria, PayPhone y efectivo.</p>
+  <!-- CHEF SIGNATURE -->
+  <div class="wrap">
+    <section class="chef-card">
+      <img class="chef-photo" src="./img/demo-rest-parrilla.jpg" alt="Lomo Fino al Carbón" />
+      <div class="chef-body">
+        <span class="eyebrow">Especialidad del Chef · Maduración 21 días</span>
+        <h2>Lomo Fino al Carbón 280g</h2>
+        <p>Sellado a fuego vivo en leña de eucalipto, bañado en chimichurri fresco de hierbas, acompañado de maduros caramelizados y vegetales asados a la brasa.</p>
+        <div class="chef-foot">
+          <div class="chef-price">$13.90</div>
+          <button class="btn-gold" style="padding:12px 20px;" onclick="openDishModal(1)">Personalizar y Agregar +</button>
+        </div>
       </div>
     </section>
-  </main>
+  </div>
 
+  <!-- MENU SECTION -->
+  <section class="menu-section" id="carta">
+    <div class="controls-bar">
+      <div class="controls-inner">
+        <div class="tabs">
+          <button class="tab active" onclick="filterCat('todos', this)">Toda la Carta</button>
+          <button class="tab" onclick="filterCat('parrilla', this)">Cortes a la Brasa</button>
+          <button class="tab" onclick="filterCat('burgers', this)">Smash Burgers</button>
+          <button class="tab" onclick="filterCat('postres', this)">Postres</button>
+          <button class="tab" onclick="filterCat('bebidas', this)">Bebidas & Café</button>
+        </div>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search" type="search" id="search" placeholder="Buscar plato, corte o bebida..." oninput="render()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Nuestra Carta</h2>
+        <span id="item-counter">6 especialidades disponibles</span>
+      </div>
+      <div class="grid" id="menu-grid"></div>
+    </div>
+  </section>
+
+  <!-- AMBIANCE & RESERVATION -->
+  <section class="ambiance-section" id="reservar">
+    <div class="wrap">
+      <div class="ambiance-grid">
+        <img class="ambiance-img" src="./img/demo-rest-ambiente.jpg" alt="Salón principal La Brasa & Café" />
+        <div class="reserve-box">
+          <span class="eyebrow">Nuestro Salón</span>
+          <h2>Reserva tu mesa en 1 clic</h2>
+          <p>Ideal para cenas en pareja, reuniones de trabajo o celebraciones. Confirmamos tu mesa de inmediato por WhatsApp.</p>
+          <input class="input" type="text" id="res-name" placeholder="Nombre a quien queda la reserva" />
+          <div class="field-row">
+            <input class="input" type="date" id="res-date" />
+            <select id="res-time">
+              <option value="13:00">13:00 (Almuerzo)</option>
+              <option value="19:30" selected>19:30 (Cena)</option>
+              <option value="20:30">20:30 (Cena)</option>
+              <option value="21:30">21:30 (Noche)</option>
+            </select>
+          </div>
+          <select id="res-guests">
+            <option value="2 personas">Mesa para 2 personas</option>
+            <option value="4 personas" selected>Mesa para 4 personas</option>
+            <option value="6 personas">Mesa para 6 personas</option>
+            <option value="Grupo (8+ personas)">Grupo (8+ personas)</option>
+          </select>
+          <button class="btn-gold" style="width:100%;justify-content:center;padding:13px;" onclick="reserveTable()">Confirmar Reserva por WhatsApp →</button>
+        </div>
+      </div>
+
+      <!-- HONEST SERVICE PILLARS -->
+      <div class="pillars" id="experiencia">
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>Horarios de Atención</h4>
+          <p>Lunes a Jueves 12:00 – 22:00 · Viernes a Domingo 12:00 – 23:30.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4>Ingredientes de Origen</h4>
+          <p>Cortes seleccionados, pan brioche horneado diario y café de altura de Loja.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h4>Pagos Sin Recargos</h4>
+          <p>Aceptamos DeUna, transferencia bancaria, tarjetas vía PayPhone y efectivo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING CART BAR -->
   <div class="cart-bar">
     <div class="cart-inner">
       <div class="cart-meta">
-        <span id="cart-count">Agrega platos para armar tu pedido</span>
+        <span id="cart-count">Toca cualquier plato para personalizar y pedir</span>
         <strong id="cart-sum">$0.00</strong>
       </div>
-      <button class="btn-wa" id="btn-checkout" disabled onclick="openModal()">📲 Pedir por WhatsApp</button>
+      <button class="btn-wa" id="btn-checkout" disabled onclick="openCartModal()">Ver Pedido & Enviar →</button>
     </div>
   </div>
 
-  <!-- Order Modal -->
-  <div class="modal-bg" id="modal">
+  <!-- DISH CUSTOMIZATION MODAL -->
+  <div class="modal-bg" id="dish-modal">
     <div class="modal">
-      <h2>Tu Pedido Listo</h2>
-      <div class="summary" id="order-preview"></div>
-      <input type="text" id="cust-name" placeholder="Tu nombre completo" />
+      <div class="modal-head">
+        <h2 id="dm-title" style="font-size:22px;">Personalizar Plato</h2>
+        <button class="close-x" onclick="closeModal('dish-modal')">×</button>
+      </div>
+      <p id="dm-desc" style="font-size:13.5px;color:var(--muted);margin-bottom:10px;"></p>
+
+      <div class="mod-group" id="dm-term-group">
+        <label class="grp-lbl">Elige el término / preparación</label>
+        <div id="dm-options"></div>
+      </div>
+
+      <div class="mod-group">
+        <label class="grp-lbl">Extras opcionales</label>
+        <label class="opt-row"><span><input type="checkbox" class="extra-cb" data-name="Tocino ahumado extra" data-price="1.50" onchange="updateDishModalPrice()"> Tocino ahumado extra</span><strong style="color:var(--gold-light);">+$1.50</strong></label>
+        <label class="opt-row"><span><input type="checkbox" class="extra-cb" data-name="Papas trufadas" data-price="2.00" onchange="updateDishModalPrice()"> Papas trufadas con parmesano</span><strong style="color:var(--gold-light);">+$2.00</strong></label>
+        <label class="opt-row"><span><input type="checkbox" class="extra-cb" data-name="Chimichurri de la casa" data-price="0.75" onchange="updateDishModalPrice()"> Chimichurri artesanal extra</span><strong style="color:var(--gold-light);">+$0.75</strong></label>
+      </div>
+
+      <button class="btn-gold" style="width:100%;justify-content:center;padding:13px;font-size:14.5px;margin-top:8px;" id="dm-add-btn" onclick="confirmAddDish()">Agregar al Pedido — $0.00</button>
+    </div>
+  </div>
+
+  <!-- CART CHECKOUT MODAL -->
+  <div class="modal-bg" id="cart-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="font-size:22px;">Tu Pedido</h2>
+        <button class="close-x" onclick="closeModal('cart-modal')">×</button>
+      </div>
+      <div id="cart-items-list" style="margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;margin-bottom:16px;">
+        <span>Total estimado</span>
+        <span id="cm-total" style="color:var(--gold-light);">$0.00</span>
+      </div>
+      <input class="input" type="text" id="cust-name" placeholder="Tu nombre completo" />
       <select id="cust-type">
         <option value="Consumo en mesa">Consumo en mesa</option>
         <option value="Delivery a domicilio">Delivery a domicilio</option>
         <option value="Retiro en local">Retiro en local</option>
       </select>
-      <input type="text" id="cust-note" placeholder="N° de mesa, dirección o término de la carne" />
+      <input class="input" type="text" id="cust-note" placeholder="Número de mesa, dirección o referencia" />
       <select id="cust-pay">
         <option value="DeUna / Transferencia">DeUna / Transferencia</option>
         <option value="Tarjeta / PayPhone">Tarjeta / PayPhone</option>
         <option value="Efectivo">Efectivo</option>
       </select>
-      <div class="modal-actions">
-        <button class="btn-sec" onclick="closeModal()">Volver</button>
-        <button class="btn-wa" style="flex:2;justify-content:center;" onclick="sendWA()">Enviar a WhatsApp</button>
-      </div>
+      <button class="btn-wa" style="width:100%;justify-content:center;padding:14px;" onclick="sendWA()">Enviar Pedido por WhatsApp →</button>
     </div>
   </div>
 
-  <!-- QR Modal -->
+  <!-- QR MODAL -->
   <div class="modal-bg" id="qr-modal">
     <div class="modal" style="text-align:center;">
-      <h2>Código QR para Mesas</h2>
-      <p style="font-size:13.5px;color:var(--muted);">Incluido gratis en tu paquete de $50 listo para imprimir en acrílicos, mostrador o volantes.</p>
-      <div class="qr-box">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=https://gameluxd22.github.io/ecuador-digital-express/demo-restaurante-qr.html" width="210" height="210" alt="QR Menú Digital" />
+      <div class="modal-head">
+        <h2 style="font-size:20px;">Código QR para Mesas</h2>
+        <button class="close-x" onclick="closeModal('qr-modal')">×</button>
       </div>
-      <button class="btn-sec" style="width:100%;" onclick="closeQR()">Cerrar</button>
+      <p style="font-size:13.5px;color:var(--muted);">Incluido en alta resolución con tu página web de $50 listo para imprimir en acrílicos o mostrador.</p>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=https://gameluxd22.github.io/ecuador-digital-express/demo-restaurante-qr.html" width="210" height="210" alt="Código QR Menú" />
+      </div>
+      <button class="btn-ghost" style="width:100%;justify-content:center;" onclick="closeModal('qr-modal')">Cerrar</button>
     </div>
   </div>
 
   <script>
     const BUSINESS_WA = "593999772205";
     const ITEMS = [
-      { id: 1, cat: "parrilla", tag: "Especialidad de la casa", img: "./img/demo-rest-parrilla.jpg", name: "Lomo Fino al Carbón 280g", desc: "Corte tierno sellado a la brasa con chimichurri artesanal de la casa, maduro caramelizado y vegetales asados.", price: 13.90 },
-      { id: 2, cat: "burgers", tag: "Más pedido", img: "./img/demo-rest-burger.jpg", name: "Doble Smash Bacon & Cheddar", desc: "Doble carne madurada con costra crocante, queso cheddar fundido, tocino ahumado, cebolla caramelizada y papas rústicas.", price: 8.50 },
-      { id: 3, cat: "parrilla", tag: "Para compartir", img: "./img/demo-rest-hero.jpg", name: "Tabla Brasa & Burger (2 pers.)", desc: "Bife de chorizo cortado en láminas, doble smash burger artesanal, papas trufadas y dos salsas de la casa.", price: 21.50 },
-      { id: 4, cat: "burgers", tag: "Favorita", img: "./img/demo-rest-burger.jpg", name: "Classic Brioche Trufada", desc: "180g de carne Angus, queso suizo, mayonesa de ajo negro en pan brioche artesanal horneado cada mañana.", price: 7.25 },
-      { id: 5, cat: "bebidas", tag: "Café de Loja", img: "./img/demo-rest-bebida.jpg", name: "Cold Brew Crema de Vainilla", desc: "Extracción en frío por 18 horas con granos de altura de Loja, hielo cristalino y toque suave de crema artesanal.", price: 3.40 },
-      { id: 6, cat: "bebidas", tag: "Refrescante", img: "./img/demo-rest-bebida.jpg", name: "Limonada Imperial de Menta", desc: "Limón sutil recién exprimido, hojas frescas de hierbabuena orgánica y toque gasificado bien helado.", price: 2.60 },
+      { id: 1, cat: "parrilla", tag: "Especialidad del Chef", prep: "18 min", img: "./img/demo-rest-parrilla.jpg", name: "Lomo Fino al Carbón 280g", desc: "Corte tierno madurado 21 días, chimichurri fresco de hierbas, maduro caramelizado y vegetales a la brasa.", price: 13.90, opts: ["Término Medio (Recomendado)", "Tres Cuartos", "Bien Cocido"] },
+      { id: 2, cat: "burgers", tag: "Más Pedida", prep: "12 min", img: "./img/demo-rest-burger.jpg", name: "Doble Smash Bacon & Cheddar", desc: "Doble carne Angus con costra crocante, cheddar fundido, tocino ahumado, cebolla caramelizada y papas rústicas.", price: 8.50, opts: ["Clásica en pan brioche", "Sin cebolla caramelizada", "Pan envuelto en lechuga"] },
+      { id: 3, cat: "parrilla", tag: "Cocción 6 horas", prep: "15 min", img: "./img/demo-rest-costillas.jpg", name: "Costillas BBQ Ahumadas", desc: "Rack de cerdo glaseado en salsa BBQ artesanal con ajonjolí tostado, cebollín fresco y papas crujientes.", price: 11.90, opts: ["Salsa BBQ Clásica", "BBQ Picante con Miel", "Salsa aparte"] },
+      { id: 4, cat: "parrilla", tag: "Para Compartir (2 pers.)", prep: "20 min", img: "./img/demo-rest-hero.jpg", name: "Tabla Brasa & Burger", desc: "Bife de chorizo en láminas, doble smash burger artesanal, papas rústicas y dúo de salsas de la casa.", price: 21.50, opts: ["Término Medio", "Tres Cuartos", "Bien Cocido"] },
+      { id: 5, cat: "postres", tag: "Recién Horneado", prep: "10 min", img: "./img/demo-rest-postre.jpg", name: "Volcán de Chocolate Ecuatoriano", desc: "Bizcocho tibio de cacao fino de aroma 70% con centro fundido, helado artesanal de vainilla y frambuesas.", price: 5.50, opts: ["Con helado de vainilla", "Sin frutos rojos"] },
+      { id: 6, cat: "bebidas", tag: "Café de Loja & Cítricos", prep: "5 min", img: "./img/demo-rest-bebida.jpg", name: "Cold Brew Crema o Limonada Menta", desc: "Elige entre nuestro Cold Brew de 18h con crema suave o la Limonada Imperial recién exprimida con hierbabuena.", price: 3.25, opts: ["Cold Brew Crema de Vainilla", "Limonada Imperial de Menta"] },
     ];
-    const cart = {};
+
+    let cart = [];
     let currentCat = "todos";
+    let activeDish = null;
 
     function render() {
       const q = (document.getElementById("search").value || "").toLowerCase().trim();
       const filtered = ITEMS.filter(i => (currentCat === "todos" || i.cat === currentCat) && (i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)));
       document.getElementById("item-counter").textContent = `${filtered.length} especialidad${filtered.length === 1 ? "" : "es"} disponible${filtered.length === 1 ? "" : "s"}`;
-      document.getElementById("menu-grid").innerHTML = filtered.map(item => {
-        const qty = cart[item.id] || 0;
-        return `<article class="card">
-          <div class="card-img-wrap">
+      document.getElementById("menu-grid").innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-img-wrap" onclick="openDishModal(${item.id})">
             <img class="card-img" src="${item.img}" alt="${item.name}" loading="lazy" />
             <span class="card-tag">${item.tag}</span>
+            <span class="prep-tag">${item.prep}</span>
           </div>
           <div class="card-body">
             <div>
@@ -358,65 +571,127 @@
             </div>
             <div class="card-foot">
               <div class="price">$${item.price.toFixed(2)}</div>
-              <div class="qty-box">
-                ${qty === 0
-                  ? `<button class="btn-add" onclick="chg(${item.id}, 1)">+ Agregar</button>`
-                  : `<button class="btn-step" onclick="chg(${item.id}, -1)">−</button><span class="qty-num">${qty}</span><button class="btn-step plus" onclick="chg(${item.id}, 1)">+</button>`}
-              </div>
+              <button class="btn-config" onclick="openDishModal(${item.id})">+ Agregar</button>
             </div>
           </div>
-        </article>`;
-      }).join("");
+        </article>
+      `).join("");
       updateBar();
     }
 
-    function chg(id, delta) {
-      cart[id] = Math.max(0, (cart[id] || 0) + delta);
-      if (cart[id] === 0) delete cart[id];
-      render();
-    }
     function filterCat(cat, el) {
       currentCat = cat;
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
       render();
     }
-    function getSummary() {
-      let total = 0, count = 0, lines = [];
-      for (const item of ITEMS) {
-        const qty = cart[item.id] || 0;
-        if (qty > 0) {
-          count += qty;
-          const sub = qty * item.price;
-          total += sub;
-          lines.push(`• ${qty}x ${item.name} — $${sub.toFixed(2)}`);
-        }
-      }
-      return { total, count, text: lines.join("\n") };
+
+    function openDishModal(id) {
+      activeDish = ITEMS.find(i => i.id === id);
+      document.getElementById("dm-title").textContent = activeDish.name;
+      document.getElementById("dm-desc").textContent = activeDish.desc;
+      document.getElementById("dm-options").innerHTML = activeDish.opts.map((opt, idx) => `
+        <label class="opt-row">
+          <span><input type="radio" name="dish-opt" value="${opt}" ${idx === 0 ? "checked" : ""}> ${opt}</span>
+          <span style="color:var(--muted);font-size:12px;">Incluido</span>
+        </label>
+      `).join("");
+      document.querySelectorAll(".extra-cb").forEach(cb => cb.checked = false);
+      updateDishModalPrice();
+      document.getElementById("dish-modal").style.display = "flex";
     }
+
+    function updateDishModalPrice() {
+      if (!activeDish) return;
+      let total = activeDish.price;
+      document.querySelectorAll(".extra-cb:checked").forEach(cb => total += parseFloat(cb.dataset.price));
+      document.getElementById("dm-add-btn").textContent = `Agregar al Pedido — $${total.toFixed(2)}`;
+    }
+
+    function confirmAddDish() {
+      const opt = document.querySelector('input[name="dish-opt"]:checked')?.value || "";
+      const extras = [];
+      let extraTotal = 0;
+      document.querySelectorAll(".extra-cb:checked").forEach(cb => {
+        extras.push(cb.dataset.name);
+        extraTotal += parseFloat(cb.dataset.price);
+      });
+      cart.push({
+        uid: Date.now() + Math.random(),
+        name: activeDish.name,
+        opt,
+        extras,
+        unitPrice: activeDish.price + extraTotal
+      });
+      closeModal("dish-modal");
+      updateBar();
+      showToast(`✓ ${activeDish.name} agregado`);
+    }
+
+    function removeCartItem(uid) {
+      cart = cart.filter(c => c.uid !== uid);
+      renderCartModal();
+      updateBar();
+      if (cart.length === 0) closeModal("cart-modal");
+    }
+
+    function getCartTotal() { return cart.reduce((sum, i) => sum + i.unitPrice, 0); }
+
     function updateBar() {
-      const { total, count } = getSummary();
-      document.getElementById("cart-count").textContent = count === 0 ? "Agrega platos para armar tu pedido" : `${count} producto${count === 1 ? "" : "s"} en tu pedido`;
+      const total = getCartTotal();
+      document.getElementById("cart-count").textContent = cart.length === 0
+        ? "Toca cualquier plato para personalizar y pedir"
+        : `${cart.length} artículo${cart.length === 1 ? "" : "s"} listo${cart.length === 1 ? "" : "s"} para enviar`;
       document.getElementById("cart-sum").textContent = `$${total.toFixed(2)}`;
-      document.getElementById("btn-checkout").disabled = count === 0;
+      document.getElementById("btn-checkout").disabled = cart.length === 0;
     }
-    function openModal() {
-      const { total, text } = getSummary();
-      document.getElementById("order-preview").textContent = `${text}\n\nTOTAL A PAGAR: $${total.toFixed(2)}`;
-      document.getElementById("modal").style.display = "flex";
+
+    function renderCartModal() {
+      document.getElementById("cart-items-list").innerHTML = cart.map(c => `
+        <div class="cart-line">
+          <div>
+            <strong>${c.name}</strong>
+            <small>${c.opt}${c.extras.length ? " · + " + c.extras.join(", ") : ""}</small>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;color:var(--gold-light);">$${c.unitPrice.toFixed(2)}</div>
+            <button class="rm-btn" onclick="removeCartItem(${c.uid})">Quitar</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("cm-total").textContent = `$${getCartTotal().toFixed(2)}`;
     }
-    function closeModal() { document.getElementById("modal").style.display = "none"; }
+
+    function openCartModal() { renderCartModal(); document.getElementById("cart-modal").style.display = "flex"; }
     function openQR() { document.getElementById("qr-modal").style.display = "flex"; }
-    function closeQR() { document.getElementById("qr-modal").style.display = "none"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    function showToast(txt) {
+      const t = document.getElementById("toast");
+      t.textContent = txt;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
     function sendWA() {
-      const { total, text } = getSummary();
+      const lines = cart.map(c => `• 1x ${c.name} (${c.opt}${c.extras.length ? " + " + c.extras.join(", ") : ""}) — $${c.unitPrice.toFixed(2)}`).join("\n");
       const name = document.getElementById("cust-name").value.trim() || "Cliente";
       const type = document.getElementById("cust-type").value;
       const note = document.getElementById("cust-note").value.trim() || "Sin notas";
       const pay = document.getElementById("cust-pay").value;
-      const msg = `Hola! Quiero confirmar este pedido en La Brasa & Café:\n\n${text}\n\n*Total: $${total.toFixed(2)}*\n👤 Nombre: ${name}\n📦 Modalidad: ${type}\n📍 Detalle: ${note}\n💳 Pago: ${pay}`;
+      const msg = `Hola! Quiero confirmar este pedido en La Brasa & Café:\n\n${lines}\n\n*Total: $${getCartTotal().toFixed(2)}*\nNombre: ${name}\nModalidad: ${type}\nDetalle: ${note}\nPago: ${pay}`;
       window.open(`https://wa.me/${BUSINESS_WA}?text=${encodeURIComponent(msg)}`, "_blank");
     }
+
+    function reserveTable() {
+      const name = document.getElementById("res-name").value.trim() || "Cliente";
+      const date = document.getElementById("res-date").value || "Hoy";
+      const time = document.getElementById("res-time").value;
+      const guests = document.getElementById("res-guests").value;
+      const msg = `Hola! Deseo reservar una mesa en La Brasa & Café:\n\nNombre: ${name}\nFecha: ${date}\nHora: ${time}\nPersonas: ${guests}`;
+      window.open(`https://wa.me/${BUSINESS_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
     render();
   </script>
 </body>
